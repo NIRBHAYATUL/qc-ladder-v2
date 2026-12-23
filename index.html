@@ -6913,7 +6913,8 @@ function chapter(id){
     h+='<p class="small">'+esc(L0.title)+' &middot; '+esc(L0.channel)+'</p>';
     h+='<p class="small"><b>'+esc(c.board)+'</b></p>';
   } else {
-    h+='<div class="card watch"><div class="gap"><b>No verified lecture for this chapter yet.</b> Checked a Hindi-only caption track (no English track), a title that matches this chapter, and a length of 4 to 30 minutes. None passed, so nothing is padded in. The workbook and both papers carry the chapter until one does.</div></div>';
+    var gapTxt = (c.note && c.note.indexOf('Method chapter')===0) ? c.note : '<b>No verified lecture for this chapter yet.</b> Checked a Hindi-only caption track (no English track), a title that matches this chapter, and a length of 4 to 30 minutes. None passed, so nothing is padded in. The workbook and both papers carry the chapter until one does.';
+    h+='<div class="card watch"><div class="gap">'+gapTxt+'</div></div>';
   }
   h+='<h2>What is studied</h2><div class="card"><ul>'+c.studies.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></div>';
   if(c.lectures.length){
