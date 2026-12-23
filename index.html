@@ -34,6 +34,9 @@ ul{margin:6px 0 0;padding-left:18px}li{margin:4px 0}
 .lec a{color:#cfe0ff;font-weight:700;text-decoration:none}
 .range{display:block;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);text-decoration:none}
 .range:hover{color:var(--ink)}
+.watch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-color:#2f3d66}
+.watchbtn{background:linear-gradient(90deg,#3ddc97,#6c8cff);font-size:16px;padding:14px 20px}
+.watch .range{font-size:14px;color:var(--ink)}
 .gap{color:var(--warn);font-size:13px}
 .back{color:var(--muted);text-decoration:none;font-size:14px}
 .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800}
@@ -3886,16 +3889,21 @@ function chapter(id){
   h+='<div class="card"><span class="chip">'+esc(c.klass)+'</span><span class="chip xp">'+chXp(c)+' / '+c.xp+' XP</span><span class="chip '+(open?'':'warn')+'">'+(open?'open':'locked')+'</span>';
   h+='<p class="small"><b>Prerequisites:</b> '+(c.prereq.length? c.prereq.map(function(p){var q=D.chapters.find(function(x){return x.id===p;});return '<a class="back" href="#c/'+p+'">'+p+'</a>'+(q&&cleared(q)?' (cleared)':'');}).join(', ') : 'none')+'</p>';
   h+='<p class="small"><b>Why it is in a QC career:</b> '+esc(c.why)+'</p></div>';
-  h+='<h2>What is studied</h2><div class="card"><ul>'+c.studies.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></div>';
-  h+='<h2>Video time spans</h2>';
   if(c.lectures.length){
+    var L0=c.lectures[0], r0=(L0.ranges&&L0.ranges[0])||null;
+    h+='<div class="card watch"><a class="btn watchbtn" href="'+(r0?r0.url:L0.url)+'" target="_blank" rel="noopener">&#9654; Video dekho</a>'+(r0? '<span class="range">'+r0.start+' - '+r0.end+'</span>' : '<span class="small">whole video</span>')+'</div>';
+    h+='<p class="small">'+esc(L0.title)+' &middot; '+esc(L0.channel)+'</p>';
+  } else {
+    h+='<div class="card watch"><div class="gap"><b>No verified lecture for this chapter yet.</b> Checked a Hindi-only caption track (no English track), a title that matches this chapter, and a length of 4 to 30 minutes. None passed, so nothing is padded in. The workbook and both papers carry the chapter until one does.</div></div>';
+  }
+  h+='<h2>What is studied</h2><div class="card"><ul>'+c.studies.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></div>';
+  if(c.lectures.length){
+    h+='<h2>All lecture spans</h2>';
     c.lectures.forEach(function(l){
       h+='<div class="lec"><a href="'+l.url+'" target="_blank" rel="noopener">'+esc(l.title)+'</a><div class="small">'+esc(l.channel)+(l.note? ' · '+esc(l.note):'')+'</div>';
       l.ranges.forEach(function(r){ h+='<a class="range" href="'+r.url+'" target="_blank" rel="noopener">'+r.start+' - '+r.end+' · '+esc(r.topic)+'</a>'; });
       h+='</div>';
     });
-  } else {
-    h+='<div class="card small"><b>No verified lecture yet.</b> Checked: a Hindi-only caption track (no English track, so not an English video with translated subtitles), a title that matches this chapter, and a length between 4 and 30 minutes. None passed. The workbook and both papers carry this chapter, and a lecture is added the moment one passes.</div>';
   }
   if(c.gaps && c.gaps.length){ h+='<div class="card"><div class="gap">Not covered by a verified lecture: '+c.gaps.map(function(g){return esc(g.topic);}).join('; ')+'. The workbook carries these.</div></div>'; }
   h+='<h2>Workbook and papers</h2><div class="card">';
