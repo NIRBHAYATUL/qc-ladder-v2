@@ -1,0 +1,3164 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020"><title>QC Quest - 45 chapter build</title>
+<style>
+:root{--bg:#0b1020;--card:#151c33;--ink:#eef1f8;--muted:#93a0bd;--line:#26304d;--ok:#3ddc97;--warn:#ffb84d;--bad:#ff6b6b;--acc:#6c8cff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1a2547 0%,#0b1020 60%);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:48px}
+header{position:sticky;top:0;z-index:5;padding:12px 16px;background:rgba(11,16,32,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.brand{font-weight:800;letter-spacing:.02em}.brand small{color:var(--muted);font-weight:600;letter-spacing:0}
+.rank{font-size:12px;color:var(--warn);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.xpbar{height:8px;border-radius:99px;background:#1d2743;margin-top:8px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#3ddc97,#6c8cff);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+main{padding:16px;max-width:680px;margin:0 auto}
+h1{font-size:21px;line-height:1.25;margin:4px 0 2px}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.hero{border-color:#2f3d66;background:linear-gradient(180deg,#182449,#121a30)}
+.chip{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:2px 4px 2px 0}
+.chip.xp{color:var(--ok);border-color:#245c46}.chip.lv{color:var(--acc);border-color:#2c3f7a}.chip.warn{color:var(--warn);border-color:#5a4415}
+.row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;text-decoration:none;color:inherit}
+.row.done{border-color:#245c46;background:#12241d}.row.locked{opacity:.5}
+.row .id{font:800 12px/1 ui-monospace,Menlo,monospace;color:var(--muted);min-width:34px}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-size:15px}.row .t span{font-size:12px;color:var(--muted)}
+.btn{display:inline-block;text-decoration:none;color:#0b1020;background:var(--ok);border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+ul{margin:6px 0 0;padding-left:18px}li{margin:4px 0}
+.small{font-size:13px;color:var(--muted)}
+.lec{border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:8px;background:#131a2f}
+.lec a{color:#cfe0ff;font-weight:700;text-decoration:none}
+.range{display:block;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);text-decoration:none}
+.range:hover{color:var(--ink)}
+.gap{color:var(--warn);font-size:13px}
+.back{color:var(--muted);text-decoration:none;font-size:14px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800}
+.pill.done{background:#123a2b;color:var(--ok)}.pill.next{background:#2a2413;color:var(--warn)}.pill.lock{background:#1b2138;color:var(--muted)}
+.stage{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;background:#101733}
+.stage h3{margin:0 0 4px;font-size:15px}.stage .bar{height:6px;background:#1d2743;border-radius:99px;overflow:hidden;margin-top:8px}
+.stage .bar i{display:block;height:100%;background:var(--ok);width:0}
+footer{max-width:680px;margin:24px auto 0;padding:0 16px;color:var(--muted);font-size:12px}
+</style></head><body>
+<header>
+  <div class="hrow"><span class="brand">QC QUEST <small>45 chapters</small></span><span class="rank" id="rank">Rookie</span></div>
+  <div class="xpbar"><i id="fill"></i></div>
+  <div class="meta"><span id="xp">0 XP</span><span id="lvl">Level 1</span></div>
+</header>
+<main id="app"></main>
+<footer>Progress is saved on this device only. Every chapter carries a workbook, two test papers and a pass rule.</footer>
+<script>
+var D = {
+ "chapters": [
+  {
+   "id": "F1",
+   "stage": "S0",
+   "stageName": "Stage 0 - School base",
+   "title": "Number systems and algebra fluency",
+   "klass": "Class 9",
+   "prereq": [],
+   "hours": 18,
+   "xp": 180,
+   "xpParts": {
+    "entry": 36,
+    "sets": 72,
+    "papers": 72
+   },
+   "studies": [
+    "Rational and irrational numbers, density on the number line, proof that a square root is irrational (Ganita Manjari ch 3).",
+    "Linear polynomials, their graphs, and factorisation (ch 2).",
+    "Algebraic identities and what they mean geometrically (ch 4).",
+    "Solving a linear equation in one variable, and turning a word problem into one."
+   ],
+   "why": "Every later chapter is arithmetic on symbols: matrix entries, amplitudes, error rates. A learner who stopped at Class 9 has holes here that make linear algebra look like magic.",
+   "sources": [
+    {
+     "name": "NCERT, Ganita Manjari, Mathematics Grade 9 (2026 reprint)",
+     "url": "https://ncert.nic.in/textbook/pdf/iemh1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "F2",
+   "stage": "S0",
+   "stageName": "Stage 0 - School base",
+   "title": "Coordinates, graphs and functions",
+   "klass": "Class 9 and 10",
+   "prereq": [
+    "F1"
+   ],
+   "hours": 12,
+   "xp": 120,
+   "xpParts": {
+    "entry": 24,
+    "sets": 48,
+    "papers": 48
+   },
+   "studies": [
+    "Cartesian plane, distance, midpoint, slope (Ganita Manjari ch 1).",
+    "Equation of a line, and reading a straight-line graph (Class X ch 7).",
+    "A function as an input-output rule; plotting measured data by hand."
+   ],
+   "why": "Reading a calibration plot (T1 against time, fidelity against depth) is exactly this skill.",
+   "sources": [
+    {
+     "name": "NCERT, Ganita Manjari, Mathematics Grade 9 (2026 reprint)",
+     "url": "https://ncert.nic.in/textbook/pdf/iemh1ps.pdf"
+    },
+    {
+     "name": "NCERT, Mathematics Textbook for Class X (2026-27 reprint)",
+     "url": "https://ncert.nic.in/textbook/pdf/jemh1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "F3",
+   "stage": "S0",
+   "stageName": "Stage 0 - School base",
+   "title": "Geometry, circles and mensuration",
+   "klass": "Class 9 and 10",
+   "prereq": [
+    "F1"
+   ],
+   "hours": 20,
+   "xp": 200,
+   "xpParts": {
+    "entry": 40,
+    "sets": 80,
+    "papers": 80
+   },
+   "studies": [
+    "Congruence and similarity of triangles, Pythagoras (Class X ch 6).",
+    "Chords, arcs, tangents, and the angle in the same segment (Ganita Manjari ch 5; Class X ch 10).",
+    "Perimeter, area, sector and segment, surface area and volume of composite solids (ch 6; Class X ch 11, 12)."
+   ],
+   "why": "The Bloch sphere is a sphere, error volumes scale with dimension, and hardware lattices are geometry. The proof style here is the style every error-correction proof uses.",
+   "sources": [
+    {
+     "name": "NCERT, Ganita Manjari, Mathematics Grade 9 (2026 reprint)",
+     "url": "https://ncert.nic.in/textbook/pdf/iemh1ps.pdf"
+    },
+    {
+     "name": "NCERT, Mathematics Textbook for Class X (2026-27 reprint)",
+     "url": "https://ncert.nic.in/textbook/pdf/jemh1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "F4",
+   "stage": "S0",
+   "stageName": "Stage 0 - School base",
+   "title": "Statistics and probability from experiments",
+   "klass": "Class 9 and 10",
+   "prereq": [
+    "F1",
+    "F2"
+   ],
+   "hours": 16,
+   "xp": 160,
+   "xpParts": {
+    "entry": 32,
+    "sets": 64,
+    "papers": 64
+   },
+   "studies": [
+    "Frequency against probability, sample space, equally likely outcomes (Ganita Manjari ch 7).",
+    "Mean, median and mode of grouped data from a table (Class X ch 13).",
+    "Theoretical probability of simple events, and why a run of results does not prove a claim (Class X ch 14).",
+    "Sequences and patterns as prediction (Ganita Manjari ch 8)."
+   ],
+   "why": "Quantum results are statistics. Shot counts, confidence intervals and \"is this difference real\" all start here.",
+   "sources": [
+    {
+     "name": "NCERT, Ganita Manjari, Mathematics Grade 9 (2026 reprint)",
+     "url": "https://ncert.nic.in/textbook/pdf/iemh1ps.pdf"
+    },
+    {
+     "name": "NCERT, Mathematics Textbook for Class X (2026-27 reprint)",
+     "url": "https://ncert.nic.in/textbook/pdf/jemh1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "F5",
+   "stage": "S0",
+   "stageName": "Stage 0 - School base",
+   "title": "Motion, force and energy",
+   "klass": "Class 9",
+   "prereq": [
+    "F1"
+   ],
+   "hours": 18,
+   "xp": 180,
+   "xpParts": {
+    "entry": 36,
+    "sets": 72,
+    "papers": 72
+   },
+   "studies": [
+    "Displacement, speed, velocity, acceleration and their graphs (Exploration ch 4).",
+    "Force, inertia, Newton laws stated and used (ch 6).",
+    "Work, energy, power, and simple machines (ch 7)."
+   ],
+   "why": "Handling a cryostat, a vacuum pump, an optical table and vibration isolation is force and energy reasoning. It is also where a learner first meets model, units, and check the answer.",
+   "sources": [
+    {
+     "name": "NCERT, Exploration: Textbook of Science for Grade 9",
+     "url": "https://ncert.nic.in/textbook/pdf/iesc1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "F6",
+   "stage": "S0",
+   "stageName": "Stage 0 - School base",
+   "title": "Electricity and magnetism basics",
+   "klass": "Class 10",
+   "prereq": [
+    "F5"
+   ],
+   "hours": 16,
+   "xp": 160,
+   "xpParts": {
+    "entry": 32,
+    "sets": 64,
+    "papers": 64
+   },
+   "studies": [
+    "Current, potential difference, resistance, Ohm law, series and parallel (Class X Science ch 11).",
+    "Power and heating; the magnetic field around a wire and a coil; electromagnetic induction (ch 12)."
+   ],
+   "why": "Microwave control lines, impedance, and why a qubit sits at 10 mK rest on this. It is the first hardware chapter a QC technician needs.",
+   "sources": [
+    {
+     "name": "NCERT, Science Textbook for Class X",
+     "url": "https://ncert.nic.in/textbook/pdf/jesc1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "F7",
+   "stage": "S0",
+   "stageName": "Stage 0 - School base",
+   "title": "Inside the atom",
+   "klass": "Class 9 and 10",
+   "prereq": [
+    "F5"
+   ],
+   "hours": 10,
+   "xp": 100,
+   "xpParts": {
+    "entry": 20,
+    "sets": 40,
+    "papers": 40
+   },
+   "studies": [
+    "Electrons, protons, neutrons, atomic number, isotopes (Exploration ch 8).",
+    "How atoms bond and why materials differ (ch 9; Class X Science ch 4)."
+   ],
+   "why": "Transmon design and device fabrication are device physics. No hardware paper is readable without this.",
+   "sources": [
+    {
+     "name": "NCERT, Exploration: Textbook of Science for Grade 9",
+     "url": "https://ncert.nic.in/textbook/pdf/iesc1ps.pdf"
+    },
+    {
+     "name": "NCERT, Science Textbook for Class X",
+     "url": "https://ncert.nic.in/textbook/pdf/jesc1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "F8",
+   "stage": "S0",
+   "stageName": "Stage 0 - School base",
+   "title": "How to study this syllabus",
+   "klass": "No textbook",
+   "prereq": [],
+   "hours": 6,
+   "xp": 60,
+   "xpParts": {
+    "entry": 12,
+    "sets": 24,
+    "papers": 24
+   },
+   "studies": [
+    "How to read a chapter once for shape and once for detail.",
+    "How to write a solution so that it can be marked.",
+    "An error log: what went wrong, the reason, and the corrected line.",
+    "A spaced self-test schedule, and a one-page summary per chapter."
+   ],
+   "why": "He is starting after a five-year gap with no school habit. Without this chapter the other 37 do not land, and the workbook answers become copying.",
+   "sources": [],
+   "workbook": {
+    "sets": 2,
+    "per_set": 5,
+    "questions": 10,
+    "answer_key": false
+   },
+   "papers": {
+    "p1": {
+     "items": 6,
+     "minutes": 20,
+     "kind": "show the method on six short tasks"
+    },
+    "p2": {
+     "items": 1,
+     "minutes": 40,
+     "kind": "one page: how you will study one chapter, with the schedule you will keep"
+    },
+    "pass": "Both papers pass at 4 of 6 and a schedule you can actually keep. No content is marked."
+   },
+   "pass": "Both papers pass at 4 of 6 and a schedule you can actually keep. No content is marked.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "P0",
+   "stage": "S1",
+   "stageName": "Stage 1 - Class 11 and 12",
+   "title": "Complex numbers and the algebra of amplitudes",
+   "klass": "Class 11",
+   "prereq": [
+    "F1"
+   ],
+   "hours": 14,
+   "xp": 140,
+   "xpParts": {
+    "entry": 28,
+    "sets": 56,
+    "papers": 56
+   },
+   "studies": [
+    "The imaginary unit, algebra of complex numbers, modulus and argument (NCERT Class XI, Complex Numbers and Quadratic Equations).",
+    "Argand plane, polar form, and multiplication as rotation and scaling.",
+    "Why a quantum amplitude is a complex number, and what the phase does to an interference pattern."
+   ],
+   "why": "Phase, interference and the Bloch sphere are complex-number facts. Without this chapter a global phase looks like a decoration instead of a physical statement.",
+   "sources": [
+    {
+     "name": "NCERT, Mathematics Textbook for Class XI",
+     "url": "https://ncert.nic.in/textbook/pdf/kemh1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "P1",
+   "stage": "S1",
+   "stageName": "Stage 1 - Class 11 and 12",
+   "title": "Functions, sequences and trigonometry",
+   "klass": "Class 11",
+   "prereq": [
+    "F1",
+    "F2",
+    "F3"
+   ],
+   "hours": 24,
+   "xp": 240,
+   "xpParts": {
+    "entry": 48,
+    "sets": 96,
+    "papers": 96
+   },
+   "studies": [
+    "Domain, range, composition and inverse of a function (NCERT Class XI, Relations and Functions).",
+    "Radian measure, the sine and cosine rules, identities (Trigonometric Functions).",
+    "Arithmetic and geometric progressions, and the binomial theorem (Sequences and Series, Binomial Theorem)."
+   ],
+   "why": "Phase in a quantum state, rotation on the Bloch sphere, and series expansions of operators all live here. Sources: NCERT Class XI Mathematics, chapters on Relations and Functions, Trigonometric Functions, Sequences and Series, Binomial Theorem.",
+   "sources": [
+    {
+     "name": "NCERT, Mathematics Textbook for Class XI",
+     "url": "https://ncert.nic.in/textbook/pdf/kemh1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "P2",
+   "stage": "S1",
+   "stageName": "Stage 1 - Class 11 and 12",
+   "title": "Differential calculus",
+   "klass": "Class 11 and 12",
+   "prereq": [
+    "P1"
+   ],
+   "hours": 22,
+   "xp": 220,
+   "xpParts": {
+    "entry": 44,
+    "sets": 88,
+    "papers": 88
+   },
+   "studies": [
+    "Limit and continuity of a function; the derivative as a rate (NCERT Class XI, Limits and Derivatives).",
+    "Product, quotient and chain rules; derivatives of standard functions.",
+    "Increasing and decreasing functions, maxima and minima, tangents and normals (Class XII, Application of Derivatives)."
+   ],
+   "why": "Gradient descent in a variational algorithm, and every decay rate, is this chapter. Sources: NCERT Class XI Limits and Derivatives; Class XII Application of Derivatives.",
+   "sources": [
+    {
+     "name": "NCERT, Mathematics Textbook for Class XI",
+     "url": "https://ncert.nic.in/textbook/pdf/kemh1ps.pdf"
+    },
+    {
+     "name": "NCERT, Mathematics Textbook for Class XII",
+     "url": "https://ncert.nic.in/textbook/pdf/lemh1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "P3",
+   "stage": "S1",
+   "stageName": "Stage 1 - Class 11 and 12",
+   "title": "Integral calculus and its applications",
+   "klass": "Class 12",
+   "prereq": [
+    "P2"
+   ],
+   "hours": 22,
+   "xp": 220,
+   "xpParts": {
+    "entry": 44,
+    "sets": 88,
+    "papers": 88
+   },
+   "studies": [
+    "Antiderivatives, substitution, integration by parts (Class XII, Integrals).",
+    "Definite integrals, area under a curve, and volume of a solid of revolution (Application of Integrals).",
+    "First-order differential equations, separation of variables (Differential Equations, basic level)."
+   ],
+   "why": "The Born rule is an integral of a probability density, and a decaying qubit is a first-order differential equation. Sources: NCERT Class XII Integrals, Application of Integrals, Differential Equations.",
+   "sources": [
+    {
+     "name": "NCERT, Mathematics Textbook for Class XII",
+     "url": "https://ncert.nic.in/textbook/pdf/lemh1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "P4",
+   "stage": "S1",
+   "stageName": "Stage 1 - Class 11 and 12",
+   "title": "Vectors and three-dimensional geometry",
+   "klass": "Class 12",
+   "prereq": [
+    "P1"
+   ],
+   "hours": 16,
+   "xp": 160,
+   "xpParts": {
+    "entry": 32,
+    "sets": 64,
+    "papers": 64
+   },
+   "studies": [
+    "Vector algebra: addition, scalar multiplication, dot and cross product (Class XII, Vector Algebra).",
+    "Direction cosines, lines and planes, shortest distance, projection (Three Dimensional Geometry)."
+   ],
+   "why": "State vectors, inner products and orthogonality are this chapter written in another notation. Sources: NCERT Class XII Vector Algebra; Three Dimensional Geometry.",
+   "sources": [
+    {
+     "name": "NCERT, Mathematics Textbook for Class XII",
+     "url": "https://ncert.nic.in/textbook/pdf/lemh1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "P5",
+   "stage": "S1",
+   "stageName": "Stage 1 - Class 11 and 12",
+   "title": "Matrices and determinants",
+   "klass": "Class 12",
+   "prereq": [
+    "P4"
+   ],
+   "hours": 12,
+   "xp": 120,
+   "xpParts": {
+    "entry": 24,
+    "sets": 48,
+    "papers": 48
+   },
+   "studies": [
+    "Matrix algebra, transpose, symmetric and skew-symmetric matrices (Class XII, Matrices).",
+    "Determinant, its properties, inverse of a matrix, solving a system by the inverse (Determinants)."
+   ],
+   "why": "Every gate is a matrix, and a two-qubit gate is a block matrix. This is the bridge into 18.06. Sources: NCERT Class XII Matrices; Determinants.",
+   "sources": [
+    {
+     "name": "NCERT, Mathematics Textbook for Class XII",
+     "url": "https://ncert.nic.in/textbook/pdf/lemh1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "P6",
+   "stage": "S1",
+   "stageName": "Stage 1 - Class 11 and 12",
+   "title": "Probability with distributions",
+   "klass": "Class 12",
+   "prereq": [
+    "F4",
+    "P3"
+   ],
+   "hours": 18,
+   "xp": 180,
+   "xpParts": {
+    "entry": 36,
+    "sets": 72,
+    "papers": 72
+   },
+   "studies": [
+    "Conditional probability, independence, multiplication rule, Bayes theorem (Class XII, Probability).",
+    "Random variables, mean and variance, the binomial distribution."
+   ],
+   "why": "Measurement statistics, error models and the sampling cost of an experiment are all decided here. Sources: NCERT Class XII Probability (conditional probability, Bayes theorem, random variables, binomial distribution).",
+   "sources": [
+    {
+     "name": "NCERT, Mathematics Textbook for Class XII",
+     "url": "https://ncert.nic.in/textbook/pdf/lemh1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "P7",
+   "stage": "S1",
+   "stageName": "Stage 1 - Class 11 and 12",
+   "title": "Waves, light and modern physics",
+   "klass": "Class 12",
+   "prereq": [
+    "F5",
+    "F6",
+    "P1"
+   ],
+   "hours": 24,
+   "xp": 240,
+   "xpParts": {
+    "entry": 48,
+    "sets": 96,
+    "papers": 96
+   },
+   "studies": [
+    "Interference, diffraction and polarisation of light (Class XII Physics, Wave Optics).",
+    "Photoelectric effect, de Broglie wavelength, the dual nature of matter (Dual Nature of Radiation and Matter).",
+    "Bohr model and energy levels (Atoms)."
+   ],
+   "why": "Interferometry is how a qubit phase is read, and the photoelectric effect is where quantum mechanics starts. Sources: NCERT Class XII Physics, Wave Optics; Dual Nature of Radiation and Matter; Atoms.",
+   "sources": [
+    {
+     "name": "NCERT, Physics Part I, Textbook for Class XII",
+     "url": "https://ncert.nic.in/textbook/pdf/leph1ps.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "P8",
+   "stage": "S1",
+   "stageName": "Stage 1 - Class 11 and 12",
+   "title": "Classical computing: bits, gates and binary",
+   "klass": "Class 10 and 11",
+   "prereq": [
+    "F1"
+   ],
+   "hours": 12,
+   "xp": 120,
+   "xpParts": {
+    "entry": 24,
+    "sets": 48,
+    "papers": 48
+   },
+   "studies": [
+    "Bits, binary arithmetic, and Boolean logic gates (Nielsen and Chuang ch 3, introduction to computer science).",
+    "Circuits as a model of computation, and reversible computation.",
+    "What a Turing machine is, and why the circuit model is the one quantum computing uses."
+   ],
+   "why": "Every quantum gate is described by contrast with a classical one, and the interview question \"what is the difference\" is answered here.",
+   "sources": [
+    {
+     "name": "Nielsen and Chuang, Quantum Computation and Quantum Information, table of contents",
+     "url": "https://assets.cambridge.org/97811070/02173/toc/9781107002173_toc.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "U1",
+   "stage": "S2",
+   "stageName": "Stage 2 - Undergraduate core",
+   "title": "Linear algebra I: systems, rank and subspaces",
+   "klass": "Undergraduate (MIT 18.06)",
+   "prereq": [
+    "P5",
+    "P4"
+   ],
+   "hours": 30,
+   "xp": 300,
+   "xpParts": {
+    "entry": 60,
+    "sets": 120,
+    "papers": 120
+   },
+   "studies": [
+    "Systems of linear equations, row reduction and echelon forms (18.06 topics list).",
+    "Matrix operations and inverses, block matrices.",
+    "Linear dependence and independence, subspaces, bases and dimension."
+   ],
+   "why": "State space, the rank of a noise map, and the four subspaces behind a measurement.",
+   "sources": [
+    {
+     "name": "MIT OpenCourseWare 18.06SC Linear Algebra, course goals and unit list",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/syllabus/"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "U2",
+   "stage": "S2",
+   "stageName": "Stage 2 - Undergraduate core",
+   "title": "Linear algebra II: orthogonality, spectra, SVD",
+   "klass": "Undergraduate (MIT 18.06)",
+   "prereq": [
+    "U1"
+   ],
+   "hours": 26,
+   "xp": 260,
+   "xpParts": {
+    "entry": 52,
+    "sets": 104,
+    "papers": 104
+   },
+   "studies": [
+    "Orthogonal bases, orthogonal projections, Gram-Schmidt, least squares (18.06 topics list).",
+    "Determinants, eigenvalues and eigenvectors, diagonalisation, symmetric and positive definite matrices.",
+    "Similar matrices, linear transformations, singular value decomposition."
+   ],
+   "why": "Hermitian operators are observables, the spectral decomposition is the measurement postulate, and the SVD is how a noise channel is analysed.",
+   "sources": [
+    {
+     "name": "MIT OpenCourseWare 18.06SC Linear Algebra, course goals and unit list",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/syllabus/"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "U3",
+   "stage": "S2",
+   "stageName": "Stage 2 - Undergraduate core",
+   "title": "Multivariable calculus and differential equations",
+   "klass": "Undergraduate (MIT 18.02)",
+   "prereq": [
+    "P2",
+    "P3"
+   ],
+   "hours": 30,
+   "xp": 300,
+   "xpParts": {
+    "entry": 60,
+    "sets": 120,
+    "papers": 120
+   },
+   "studies": [
+    "Partial derivatives, the gradient, the chain rule in several variables (18.02 scope).",
+    "Multiple integrals, vector fields, line integrals, divergence and curl.",
+    "First- and second-order ordinary differential equations."
+   ],
+   "why": "Gradient descent inside a variational algorithm, and the master equation behind T1 and T2, are this chapter.",
+   "sources": [
+    {
+     "name": "MIT OpenCourseWare 18.02SC Multivariable Calculus",
+     "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "U4",
+   "stage": "S2",
+   "stageName": "Stage 2 - Undergraduate core",
+   "title": "Probability and statistics for experiments",
+   "klass": "Undergraduate (MIT 18.05)",
+   "prereq": [
+    "P6",
+    "U3"
+   ],
+   "hours": 24,
+   "xp": 240,
+   "xpParts": {
+    "entry": 48,
+    "sets": 96,
+    "papers": 96
+   },
+   "studies": [
+    "Combinatorics, random variables, standard distributions (18.05 topics).",
+    "Bayesian inference, hypothesis testing, confidence intervals, linear regression."
+   ],
+   "why": "Deciding whether two calibration runs really differ, and how many shots an experiment needs, is this chapter.",
+   "sources": [
+    {
+     "name": "MIT OpenCourseWare 18.05 Introduction to Probability and Statistics",
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "U5",
+   "stage": "S2",
+   "stageName": "Stage 2 - Undergraduate core",
+   "title": "Classical mechanics",
+   "klass": "Undergraduate (MIT 8.01)",
+   "prereq": [
+    "F5",
+    "U3"
+   ],
+   "hours": 24,
+   "xp": 240,
+   "xpParts": {
+    "entry": 48,
+    "sets": 96,
+    "papers": 96
+   },
+   "studies": [
+    "Newtonian mechanics, momentum, energy and their conservation (8.01 scope).",
+    "Rotational motion, angular momentum, oscillations and the harmonic oscillator."
+   ],
+   "why": "The harmonic oscillator is the model behind the transmon and behind the readout resonator.",
+   "sources": [
+    {
+     "name": "MIT OpenCourseWare 8.01SC Classical Mechanics",
+     "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "U6",
+   "stage": "S2",
+   "stageName": "Stage 2 - Undergraduate core",
+   "title": "Electricity and magnetism",
+   "klass": "Undergraduate (MIT 8.02)",
+   "prereq": [
+    "F6",
+    "U5"
+   ],
+   "hours": 28,
+   "xp": 280,
+   "xpParts": {
+    "entry": 56,
+    "sets": 112,
+    "papers": 112
+   },
+   "studies": [
+    "Electrostatics, capacitance, DC circuits (8.02 scope).",
+    "Magnetic fields, induction, and electromagnetic waves."
+   ],
+   "why": "Microwave drive lines, impedance, crosstalk between qubits, and why 50 ohm is the lab standard.",
+   "sources": [
+    {
+     "name": "MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism",
+     "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "U7",
+   "stage": "S2",
+   "stageName": "Stage 2 - Undergraduate core",
+   "title": "Circuits and electronics",
+   "klass": "Undergraduate (MIT 6.002)",
+   "prereq": [
+    "U6"
+   ],
+   "hours": 24,
+   "xp": 240,
+   "xpParts": {
+    "entry": 48,
+    "sets": 96,
+    "papers": 96
+   },
+   "studies": [
+    "Kirchhoff laws, Thevenin and Norton equivalents (6.002 scope).",
+    "Operational amplifiers, small-signal models, frequency response, filters, noise."
+   ],
+   "why": "The control rack, the amplifiers, the filters and the grounding of a real lab are this chapter.",
+   "sources": [
+    {
+     "name": "MIT OpenCourseWare 6.002 Circuits and Electronics",
+     "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/syllabus/"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "U8",
+   "stage": "S2",
+   "stageName": "Stage 2 - Undergraduate core",
+   "title": "Quantum physics I",
+   "klass": "Undergraduate (MIT 8.04)",
+   "prereq": [
+    "U2",
+    "U3",
+    "U5"
+   ],
+   "hours": 40,
+   "xp": 400,
+   "xpParts": {
+    "entry": 80,
+    "sets": 160,
+    "papers": 160
+   },
+   "studies": [
+    "Basic features: linearity, complex numbers, superposition, entanglement; two-slit and Mach-Zehnder (8.04 Part 1).",
+    "Photoelectric effect, Compton scattering, de Broglie wavelength, wave-packets and group velocity.",
+    "Schrodinger equation, interpretation of the wavefunction, Hermitian operators, commutators, the uncertainty relation.",
+    "One-dimensional potentials: infinite and finite square well, delta function, harmonic oscillator, scattering (8.04 Part 2).",
+    "Angular momentum, central potentials and the hydrogen atom (8.04 Part 3)."
+   ],
+   "why": "This is the physics a quantum-computing paper silently assumes. Nothing in Stage 3 is readable without it.",
+   "sources": [
+    {
+     "name": "MIT OpenCourseWare 8.04 Quantum Physics I, lecture calendar",
+     "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/calendar/"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "U9",
+   "stage": "S2",
+   "stageName": "Stage 2 - Undergraduate core",
+   "title": "Quantum physics II",
+   "klass": "Undergraduate (MIT 8.05)",
+   "prereq": [
+    "U8"
+   ],
+   "hours": 36,
+   "xp": 360,
+   "xpParts": {
+    "entry": 72,
+    "sets": 144,
+    "papers": 144
+   },
+   "studies": [
+    "Wave mechanics revisited; spin one-half, bras, kets and operators (8.05 blocks 1 to 2).",
+    "Vector spaces and operators, Dirac notation, the uncertainty principle and compatible observables.",
+    "Quantum dynamics, two-state systems, multiparticle states and tensor products, angular momentum and its addition."
+   ],
+   "why": "Two-state systems are qubits, and tensor products are multi-qubit registers. This is the single most load-bearing undergraduate chapter for a QC career.",
+   "sources": [
+    {
+     "name": "MIT OpenCourseWare 8.05 Quantum Physics II, lecture calendar",
+     "url": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/calendar/"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "U10",
+   "stage": "S2",
+   "stageName": "Stage 2 - Undergraduate core",
+   "title": "Python, NumPy and algorithm cost",
+   "klass": "Undergraduate (self-study)",
+   "prereq": [
+    "F1"
+   ],
+   "hours": 25,
+   "xp": 250,
+   "xpParts": {
+    "entry": 50,
+    "sets": 100,
+    "papers": 100
+   },
+   "studies": [
+    "Python syntax, functions, classes, exceptions, and writing a test.",
+    "NumPy arrays, matrix multiplication, broadcasting, and plotting.",
+    "Git basics, and Big-O cost of an algorithm."
+   ],
+   "why": "Every lab task and every Qiskit program is Python. Sources: the Qiskit SDK and Qiskit Runtime are Python libraries, as stated in the IBM certification objectives.",
+   "sources": [
+    {
+     "name": "The Python Tutorial, official documentation",
+     "url": "https://docs.python.org/3/tutorial/"
+    },
+    {
+     "name": "NumPy: the absolute basics for beginners, official documentation",
+     "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "Q1",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Qubits, gates, circuits and measurement",
+   "klass": "Quantum computing core (IBM Basics of quantum information)",
+   "prereq": [
+    "U2",
+    "U9",
+    "U10"
+   ],
+   "hours": 18,
+   "xp": 180,
+   "xpParts": {
+    "entry": 36,
+    "sets": 72,
+    "papers": 72
+   },
+   "studies": [
+    "Quantum information for a single system: state vectors, amplitudes, the Born rule (IBM course overview).",
+    "Multiple systems, unitary gates, the circuit model, and measurement in a chosen basis.",
+    "Three worked examples of entanglement: teleportation, superdense coding, CHSH."
+   ],
+   "why": "The entry qualification for any quantum-computing role.",
+   "sources": [
+    {
+     "name": "IBM Quantum Learning, Basics of quantum information (course overview)",
+     "url": "https://learning.quantum.ibm.com/course/basics-of-quantum-information"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "1VHgRpgrpwui0s4SUjpxRwDTFRi1q1nz-",
+    "p1": "11bOuheHoL5vSfIMHNkraKxVUE7Y1rcs4",
+    "p2": "11bOuheHoL5vSfIMHNkraKxVUE7Y1rcs4"
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "First Qiskit circuit: superposition and histogram against predicted probabilities, unitarity checked for six gates"
+  },
+  {
+   "id": "Q1B",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Quantum programming with Qiskit",
+   "klass": "Quantum computing core (IBM Learning; Qiskit repository; certification objectives)",
+   "prereq": [
+    "Q1",
+    "U10"
+   ],
+   "hours": 24,
+   "xp": 240,
+   "xpParts": {
+    "entry": 48,
+    "sets": 96,
+    "papers": 96
+   },
+   "studies": [
+    "Building circuits in Qiskit, drawing and visualising them (IBM certification section 3: create quantum circuits).",
+    "Running on a simulator and on real hardware through Qiskit Runtime primitives, sampler and estimator (sections 4 to 6).",
+    "Transpiling, retrieving results, and reading a job record (sections 3 and 7)."
+   ],
+   "why": "This is the tool every QC job uses daily, and the certification exam is sat in it.",
+   "sources": [
+    {
+     "name": "IBM Quantum Learning, course catalogue",
+     "url": "https://learning.quantum.ibm.com/catalog/courses"
+    },
+    {
+     "name": "Qiskit open-source SDK repository",
+     "url": "https://github.com/Qiskit/qiskit"
+    },
+    {
+     "name": "IBM Certified Quantum Computation using Qiskit v2.X Developer - Associate, exam objectives",
+     "url": "https://www.ibm.com/training/certification/ibm-certified-quantum-computation-using-qiskit-v2x-developer-associate-C9008400"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "Q2",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Entanglement and the three protocols",
+   "klass": "Quantum computing core (IBM Basics)",
+   "prereq": [
+    "Q1"
+   ],
+   "hours": 16,
+   "xp": 160,
+   "xpParts": {
+    "entry": 32,
+    "sets": 64,
+    "papers": 64
+   },
+   "studies": [
+    "Tensor products, product states against entangled states, Bell states.",
+    "Partial measurement and what it does to the other half of a pair.",
+    "Teleportation, superdense coding and the CHSH game, each worked end to end."
+   ],
+   "why": "Entanglement is the resource the field sells; these three protocols are the standard interview questions.",
+   "sources": [
+    {
+     "name": "IBM Quantum Learning, Basics of quantum information (course overview)",
+     "url": "https://learning.quantum.ibm.com/course/basics-of-quantum-information"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "1oMO4A7Jg0_oXujaGInU20kgqXONQAKX0",
+    "p1": "1XLg-9Eb7bY8Q3DnM5LiSR2T59HokZKDV",
+    "p2": "1I24n6V3gYpsP9Itcu-yQ_dyssAJtLBXn"
+   },
+   "lectures": [
+    {
+     "title": "Weird Maths behind Quantum Entanglement",
+     "channel": "Rajan Chopra",
+     "url": "https://www.youtube.com/watch?v=_QA0-aNaoPY",
+     "len": 1861,
+     "ranges": [
+      {
+       "topic": "entanglement and Bell states",
+       "start": "16:04",
+       "end": "20:48",
+       "url": "https://www.youtube.com/watch?v=_QA0-aNaoPY&t=964"
+      },
+      {
+       "topic": "why entanglement sends no signal",
+       "start": "20:48",
+       "end": "27:35",
+       "url": "https://www.youtube.com/watch?v=_QA0-aNaoPY&t=1248"
+      },
+      {
+       "topic": "Bell states and creating entangled qubits",
+       "start": "27:35",
+       "end": "31:01",
+       "url": "https://www.youtube.com/watch?v=_QA0-aNaoPY&t=1655"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "title": "Braket notation, gates and tensor product",
+     "channel": "CodingWisdom",
+     "url": "https://www.youtube.com/watch?v=Fg1u89UhY_c",
+     "len": 773,
+     "ranges": [
+      {
+       "topic": "tensor products and bra-ket notation",
+       "start": "0:00",
+       "end": "12:53",
+       "url": "https://www.youtube.com/watch?v=Fg1u89UhY_c&t=0"
+      }
+     ],
+     "note": ""
+    }
+   ],
+   "gaps": [
+    {
+     "topic": "no-cloning",
+     "reason": "no Hindi lecture for it passed the audio check; workbook Set C carries it"
+    },
+    {
+     "topic": "discriminating non-orthogonal states",
+     "reason": "no Hindi lecture found; workbook Set C carries it"
+    },
+    {
+     "topic": "reduced states and partial trace",
+     "reason": "not covered in either lecture; workbook Set D carries it"
+    }
+   ],
+   "challenge": "Bell state with a correlation table in three bases, plus an attempted cloning circuit that fails"
+  },
+  {
+   "id": "Q3",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Query algorithms, QFT, phase estimation and Shor",
+   "klass": "Quantum computing core (IBM Fundamentals of quantum algorithms; Nielsen and Chuang ch 3 and 5)",
+   "prereq": [
+    "Q2",
+    "U2"
+   ],
+   "hours": 30,
+   "xp": 300,
+   "xpParts": {
+    "entry": 60,
+    "sets": 120,
+    "papers": 120
+   },
+   "studies": [
+    "The oracle model and query complexity (Nielsen and Chuang ch 3).",
+    "Deutsch-Jozsa, Bernstein-Vazirani and Simon algorithms.",
+    "The quantum Fourier transform, phase estimation, order finding and Shor factoring (ch 5)."
+   ],
+   "why": "The canonical algorithmic content of a QC interview, and the reason the field exists commercially.",
+   "sources": [
+    {
+     "name": "IBM Quantum Learning, course catalogue",
+     "url": "https://learning.quantum.ibm.com/catalog/courses"
+    },
+    {
+     "name": "Nielsen and Chuang, Quantum Computation and Quantum Information, table of contents",
+     "url": "https://assets.cambridge.org/97811070/02173/toc/9781107002173_toc.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "1QZthpTgRRFKQoJOfHws298EPZHWQ0_Rc",
+    "p1": "1L5FxacTNTO9CH48f_a_fl3B58fE9O8HD",
+    "p2": "19BxqVMEx8iAARIeJfQDCXGXGAQlFfbdK"
+   },
+   "lectures": [
+    {
+     "title": "Maths of Quantum Computing in Hindi",
+     "channel": "Rajan Chopra",
+     "url": "https://www.youtube.com/watch?v=KbAgOyZ0UsA",
+     "len": 6953,
+     "ranges": [
+      {
+       "topic": "circuit model and depth",
+       "start": "1:42:29",
+       "end": "1:55:53",
+       "url": "https://www.youtube.com/watch?v=KbAgOyZ0UsA&t=6149"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "title": "Quantum Teleportation Explained (in Hindi)",
+     "channel": "Quantum Realm",
+     "url": "https://www.youtube.com/watch?v=XTL2mTRYgso",
+     "len": 869,
+     "ranges": [
+      {
+       "topic": "teleportation",
+       "start": "0:00",
+       "end": "14:29",
+       "url": "https://www.youtube.com/watch?v=XTL2mTRYgso&t=0"
+      }
+     ],
+     "note": ""
+    }
+   ],
+   "gaps": [
+    {
+     "topic": "projective measurement",
+     "reason": "covered in rung Q1 and carried here by workbook Set B"
+    },
+    {
+     "topic": "superdense coding",
+     "reason": "Hindi-labelled candidates carried auto-translated caption tracks, not Hindi audio; workbook Set C carries it"
+    },
+    {
+     "topic": "CHSH",
+     "reason": "Hindi candidates were popular-science clips with no protocol detail; workbook Set D carries it"
+    }
+   ],
+   "challenge": "Teleport on simulator and hardware, then measure a CHSH violation"
+  },
+  {
+   "id": "Q3B",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Quantum complexity: where the advantage actually is",
+   "klass": "Quantum computing core (Nielsen and Chuang ch 3)",
+   "prereq": [
+    "Q3"
+   ],
+   "hours": 16,
+   "xp": 160,
+   "xpParts": {
+    "entry": 32,
+    "sets": 64,
+    "papers": 64
+   },
+   "studies": [
+    "Models of computation and the circuit model as a complexity model (Nielsen and Chuang ch 3).",
+    "Complexity classes: P, BPP, BQP, and what a promise problem is.",
+    "Query complexity against gate complexity, and why a speedup claim needs both stated."
+   ],
+   "why": "Every interview asks where quantum helps and where it does not. Without this chapter the algorithm chapters are facts without a frame.",
+   "sources": [
+    {
+     "name": "Nielsen and Chuang, Quantum Computation and Quantum Information, table of contents",
+     "url": "https://assets.cambridge.org/97811070/02173/toc/9781107002173_toc.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "Q4",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Grover and amplitude amplification",
+   "klass": "Quantum computing core (Nielsen and Chuang ch 6)",
+   "prereq": [
+    "Q3"
+   ],
+   "hours": 14,
+   "xp": 140,
+   "xpParts": {
+    "entry": 28,
+    "sets": 56,
+    "papers": 56
+   },
+   "studies": [
+    "The oracle and the diffusion operator (ch 6).",
+    "The optimal number of iterations and why more iterations hurt.",
+    "General amplitude amplification, and quantum counting."
+   ],
+   "why": "The second canonical algorithm family, and the basis of many practical speedups.",
+   "sources": [
+    {
+     "name": "Nielsen and Chuang, Quantum Computation and Quantum Information, table of contents",
+     "url": "https://assets.cambridge.org/97811070/02173/toc/9781107002173_toc.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "1PqPT_II9Qr4xrFkno_wFy0AP9xDmDmG2",
+    "p1": "1scQoYxDIeW7_1uKzgKFsZO5gtaWEqaUK",
+    "p2": "1UCdTMzUAny7HgXhuh-MlWz53RhRpcGwH"
+   },
+   "lectures": [
+    {
+     "title": "Quantum Fourier Transform: Understand the Idea, Not the Formula",
+     "channel": "Physics but Awesome",
+     "url": "https://www.youtube.com/watch?v=vX7Zft1xXzQ",
+     "len": 823,
+     "ranges": [
+      {
+       "topic": "QFT, phases and interference",
+       "start": "1:16",
+       "end": "9:28",
+       "url": "https://www.youtube.com/watch?v=vX7Zft1xXzQ&t=76"
+      }
+     ],
+     "note": "English audio, stated plainly: no Hindi lecture for the QFT passed the audio check."
+    },
+    {
+     "title": "How Quantum Computers Break Encryption - Shor's Algorithm",
+     "channel": "minutephysics",
+     "url": "https://www.youtube.com/watch?v=lvTqbM5Dq4Q",
+     "len": 1050,
+     "ranges": [
+      {
+       "topic": "order finding and Shor",
+       "start": "0:00",
+       "end": "17:30",
+       "url": "https://www.youtube.com/watch?v=lvTqbM5Dq4Q&t=0"
+      }
+     ],
+     "note": "English audio, stated plainly: no Hindi lecture for order finding and Shor passed the check."
+    }
+   ],
+   "gaps": [
+    {
+     "topic": "oracles and query complexity",
+     "reason": "no Hindi lecture with verified audio; workbook Set A carries it"
+    },
+    {
+     "topic": "Deutsch-Jozsa, Bernstein-Vazirani, Simon",
+     "reason": "Hindi candidates were overviews without the algorithms; workbook Set B carries it"
+    }
+   ],
+   "challenge": "Three query algorithms, QFT on basis states, phase estimation, then factor 15 with a resource table"
+  },
+  {
+   "id": "Q5",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Noise, channels and distance measures",
+   "klass": "Quantum computing core (Nielsen and Chuang ch 8 and 9; IBM General formulation of quantum information)",
+   "prereq": [
+    "Q2",
+    "U2"
+   ],
+   "hours": 22,
+   "xp": 220,
+   "xpParts": {
+    "entry": 44,
+    "sets": 88,
+    "papers": 88
+   },
+   "studies": [
+    "Density matrices, partial trace, and the CPTP map as the general quantum operation (ch 8).",
+    "POVMs, depolarising and amplitude damping channels, T1 and T2 as measured device numbers (IBM QPU information).",
+    "Fidelity and trace distance as the way two states are compared (ch 9)."
+   ],
+   "why": "A QC engineer works on noise every day. This is the vocabulary for it, and the metric set the hardware reports.",
+   "sources": [
+    {
+     "name": "Nielsen and Chuang, Quantum Computation and Quantum Information, table of contents",
+     "url": "https://assets.cambridge.org/97811070/02173/toc/9781107002173_toc.pdf"
+    },
+    {
+     "name": "IBM Quantum documentation, QPU information (T1, T2, readout error, calibration data)",
+     "url": "https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "1ToLRe366eNmbgNHB1BZl94uEkQDke6j_",
+    "p1": "1k9JjremQCe3pqbPcOqlscADLZ3XbC1K7",
+    "p2": "1KMO57qorcB3oLmGKukv2VwcVAdeoSN0v"
+   },
+   "lectures": [
+    {
+     "title": "But what is quantum computing? (Grover's Algorithm)",
+     "channel": "3Blue1Brown",
+     "url": "https://www.youtube.com/watch?v=RQWpF2Gb-gU",
+     "len": 2214,
+     "ranges": [
+      {
+       "topic": "Grover and the iteration count",
+       "start": "18:38",
+       "end": "31:27",
+       "url": "https://www.youtube.com/watch?v=RQWpF2Gb-gU&t=1118"
+      },
+      {
+       "topic": "why the square root and amplitude amplification",
+       "start": "31:27",
+       "end": "34:01",
+       "url": "https://www.youtube.com/watch?v=RQWpF2Gb-gU&t=1887"
+      }
+     ],
+     "note": "English audio, stated plainly. No Hindi lecture for Grover passed the check: every Hindi-labelled candidate I opened carried an auto-translated caption track or English audio."
+    }
+   ],
+   "gaps": [
+    {
+     "topic": "limits and practice",
+     "reason": "no lecture covers hardware limits; workbook Set D carries it"
+    }
+   ],
+   "challenge": "Search 4 and 8 item registers, plot success against iterations with theory overlaid"
+  },
+  {
+   "id": "Q5B",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Quantum key distribution and post-quantum cryptography basics",
+   "klass": "Quantum computing core (IBM Learning: quantum key distribution; NIST PQC)",
+   "prereq": [
+    "Q2",
+    "Q3B"
+   ],
+   "hours": 14,
+   "xp": 140,
+   "xpParts": {
+    "entry": 28,
+    "sets": 56,
+    "papers": 56
+   },
+   "studies": [
+    "BB84 and the idea of detecting eavesdropping through statistics (IBM Learning lesson on quantum key distribution).",
+    "What post-quantum cryptography is, and why standards bodies are replacing current public-key schemes (NIST PQC project).",
+    "The difference between quantum key distribution and post-quantum cryptography, which is commonly confused in interviews."
+   ],
+   "why": "Security-adjacent QC roles ask this directly, and it is the one place a QC learner meets standards work.",
+   "sources": [
+    {
+     "name": "IBM Quantum Learning, course catalogue",
+     "url": "https://learning.quantum.ibm.com/catalog/courses"
+    },
+    {
+     "name": "NIST Post-Quantum Cryptography project",
+     "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "Q6",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Quantum error correction and fault tolerance",
+   "klass": "Quantum computing core (Nielsen and Chuang ch 10; IBM Foundations of quantum error correction)",
+   "prereq": [
+    "Q5"
+   ],
+   "hours": 28,
+   "xp": 280,
+   "xpParts": {
+    "entry": 56,
+    "sets": 112,
+    "papers": 112
+   },
+   "studies": [
+    "Why errors can be treated as discrete, and what a code is (ch 10).",
+    "Stabilisers, syndromes and the Shor and Steane codes.",
+    "The surface code, thresholds, and fault-tolerant gate construction."
+   ],
+   "why": "The central engineering problem of the field, and the one that decides whether a hardware roadmap is credible.",
+   "sources": [
+    {
+     "name": "Nielsen and Chuang, Quantum Computation and Quantum Information, table of contents",
+     "url": "https://assets.cambridge.org/97811070/02173/toc/9781107002173_toc.pdf"
+    },
+    {
+     "name": "IBM Quantum Learning, course catalogue",
+     "url": "https://learning.quantum.ibm.com/catalog/courses"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "1czpEGM5o6w5dlTbNJodxHpu62l6jQdBk",
+    "p1": "1e_zon3wGVOBO6yiHCVs83NHc-oZJmH2m",
+    "p2": "1aEsLZ04dqMpsQHM_rwGn3IqSzXN8xV06"
+   },
+   "lectures": [
+    {
+     "title": "Explaining quantum noise",
+     "channel": "Qiskit",
+     "url": "https://www.youtube.com/watch?v=-oCAu9g2nKk",
+     "len": 1003,
+     "ranges": [
+      {
+       "topic": "density matrices, channels, T1 T2 and gate errors",
+       "start": "0:00",
+       "end": "16:43",
+       "url": "https://www.youtube.com/watch?v=-oCAu9g2nKk&t=0"
+      }
+     ],
+     "note": "English audio, stated plainly: no Hindi lecture on quantum noise passed the audio check."
+    },
+    {
+     "title": "Quantum Error Mitigation and the Path to Useful Quantum Computing",
+     "channel": "IBM Technology",
+     "url": "https://www.youtube.com/watch?v=JCrvxWZEtSY",
+     "len": 649,
+     "ranges": [
+      {
+       "topic": "mitigation and fidelity",
+       "start": "0:00",
+       "end": "10:49",
+       "url": "https://www.youtube.com/watch?v=JCrvxWZEtSY&t=0"
+      }
+     ],
+     "note": "English audio, stated plainly."
+    }
+   ],
+   "gaps": [
+    {
+     "topic": "readout mitigation calibration matrix",
+     "reason": "no lecture covers the calibration detail; workbook Set C carries it"
+    }
+   ],
+   "challenge": "Measure device noise, apply mitigation, show before and after, report fidelity"
+  },
+  {
+   "id": "Q7",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "NISQ algorithms: VQE and QAOA",
+   "klass": "Quantum computing core (IBM Learning paths: optimization, physics and chemistry)",
+   "prereq": [
+    "Q6",
+    "U4"
+   ],
+   "hours": 20,
+   "xp": 200,
+   "xpParts": {
+    "entry": 40,
+    "sets": 80,
+    "papers": 80
+   },
+   "studies": [
+    "Ansatz design and the cost function for a variational problem.",
+    "Measurement overhead, shot budgeting, and error mitigation.",
+    "Barren plateaus and when a variational method cannot work."
+   ],
+   "why": "This is what most near-term QC jobs actually run, and what a portfolio project should show.",
+   "sources": [
+    {
+     "name": "IBM Quantum Learning, course catalogue",
+     "url": "https://learning.quantum.ibm.com/catalog/courses"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "1YFo5qFcfllFnss8Lrj-8MJdPwpAgjHgC",
+    "p1": "1ebcUlGkgsX25uHk6nBEG3kP94AOZztGw",
+    "p2": "1ucAL-4kJ1_YP1fPjXeah_6OhFWUcWX6y"
+   },
+   "lectures": [
+    {
+     "title": "Quantum Error Correction 7: Introduction to surface code and toric code",
+     "channel": "Action Physics",
+     "url": "https://www.youtube.com/watch?v=l-LVgxPFwEE",
+     "len": 1325,
+     "ranges": [
+      {
+       "topic": "codes, stabilizers, CSS and surface codes",
+       "start": "0:00",
+       "end": "22:05",
+       "url": "https://www.youtube.com/watch?v=l-LVgxPFwEE&t=0"
+      }
+     ],
+     "note": "English audio, stated plainly: no Hindi lecture on error correction passed the audio check."
+    }
+   ],
+   "gaps": [
+    {
+     "topic": "fault tolerance and thresholds",
+     "reason": "no verified lecture covers thresholds; workbook Set D carries it"
+    }
+   ],
+   "challenge": "Three-qubit bit-flip code with syndrome correction, then a repetition-code run on hardware"
+  },
+  {
+   "id": "Q7B",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Quantum information theory: entropy and channel capacity",
+   "klass": "Quantum computing core (Nielsen and Chuang ch 11)",
+   "prereq": [
+    "Q5",
+    "U4"
+   ],
+   "hours": 20,
+   "xp": 200,
+   "xpParts": {
+    "entry": 40,
+    "sets": 80,
+    "papers": 80
+   },
+   "studies": [
+    "Von Neumann entropy and what it measures (Nielsen and Chuang ch 11).",
+    "Accessible information, the Holevo bound, and channel capacity for classical and quantum information.",
+    "When a channel can carry quantum information at all."
+   ],
+   "why": "Research-level and senior-role material: it is the vocabulary in which noise, compression and capacity are argued.",
+   "sources": [
+    {
+     "name": "Nielsen and Chuang, Quantum Computation and Quantum Information, table of contents",
+     "url": "https://assets.cambridge.org/97811070/02173/toc/9781107002173_toc.pdf"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "Q7C",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Quantum simulation and chemistry applications",
+   "klass": "Quantum computing core (IBM Learning: physics and chemistry path)",
+   "prereq": [
+    "Q7"
+   ],
+   "hours": 20,
+   "xp": 200,
+   "xpParts": {
+    "entry": 40,
+    "sets": 80,
+    "papers": 80
+   },
+   "studies": [
+    "Mapping a molecular Hamiltonian onto qubits, and why the mapping matters (IBM Learning physics and chemistry path).",
+    "Ground-state estimation in practice: ansatz choice, measurement, and what accuracy costs.",
+    "What industry actually buys: chemistry, materials and optimisation use cases, and where the claims are still open."
+   ],
+   "why": "Quantum chemistry is the largest claimed industrial use case, and a QC candidate is expected to know what the claim actually rests on.",
+   "sources": [
+    {
+     "name": "IBM Quantum Learning, course catalogue",
+     "url": "https://learning.quantum.ibm.com/catalog/courses"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "Q8",
+   "stage": "S3",
+   "stageName": "Stage 3 - Quantum computing",
+   "title": "Hardware, calibration and benchmarking",
+   "klass": "Quantum computing core (IBM Quantum documentation)",
+   "prereq": [
+    "Q6",
+    "U7"
+   ],
+   "hours": 20,
+   "xp": 200,
+   "xpParts": {
+    "entry": 40,
+    "sets": 80,
+    "papers": 80
+   },
+   "studies": [
+    "Superconducting and trapped-ion modalities: what each physically is.",
+    "T1, T2, readout error, gate error, and where each number comes from (IBM QPU information).",
+    "Randomised benchmarking, tomography, calibration jobs, and drift between calibrations."
+   ],
+   "why": "This is the technician and engineer job itself: measure, calibrate, benchmark, report.",
+   "sources": [
+    {
+     "name": "IBM Quantum documentation, QPU information (T1, T2, readout error, calibration data)",
+     "url": "https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information"
+    },
+    {
+     "name": "IBM Quantum documentation, calibration jobs",
+     "url": "https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/calibration-jobs"
+    },
+    {
+     "name": "IBM Quantum documentation, real-time benchmarking for qubit selection",
+     "url": "https://quantum.cloud.ibm.com/docs/en/tutorials/real-time-benchmarking-for-qubit-selection"
+    }
+   ],
+   "workbook": {
+    "sets": 4,
+    "per_set": 5,
+    "questions": 20,
+    "answer_key": true
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 45,
+     "kind": "recall and method"
+    },
+    "p2": {
+     "items": 12,
+     "minutes": 60,
+     "kind": "transfer"
+    },
+    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason."
+   },
+   "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
+   "links": {
+    "wb": "1kwZgI3le4jgvjxDlfq7VI-9_PfPpAF1Q",
+    "p1": "1JmciffnRvSk5ZKy4jnLNJsyr7zachCuj",
+    "p2": "1Y1jsdLpyLHwNhN92wYmwTebhdFNJXiTZ"
+   },
+   "lectures": [
+    {
+     "title": "What Is the Variational Quantum Eigensolver?",
+     "channel": "Qiskit",
+     "url": "https://www.youtube.com/watch?v=DUq-0r-Prw0",
+     "len": 766,
+     "ranges": [
+      {
+       "topic": "VQE and QAOA",
+       "start": "0:00",
+       "end": "12:46",
+       "url": "https://www.youtube.com/watch?v=DUq-0r-Prw0&t=0"
+      }
+     ],
+     "note": "English audio, stated plainly: no Hindi lecture on VQE passed the audio check."
+    }
+   ],
+   "gaps": [
+    {
+     "topic": "barren plateaus",
+     "reason": "no verified lecture; workbook Set B carries it"
+    },
+    {
+     "topic": "hardware platforms",
+     "reason": "no verified lecture; workbook Set C carries it"
+    },
+    {
+     "topic": "BB84",
+     "reason": "no verified lecture; workbook Set D carries it"
+    }
+   ],
+   "challenge": "VQE against exact diagonalisation, QAOA on a small graph, BB84 with and without an eavesdropper"
+  },
+  {
+   "id": "G1",
+   "stage": "S4",
+   "stageName": "Stage 4 - Career practice",
+   "title": "Reproduce a published result",
+   "klass": "Practitioner (portfolio)",
+   "prereq": [
+    "Q8"
+   ],
+   "hours": 30,
+   "xp": 300,
+   "xpParts": {
+    "entry": 60,
+    "sets": 120,
+    "papers": 120
+   },
+   "studies": [
+    "Read a published method and extract the circuit and the measurement it used.",
+    "Reproduce one figure within a stated tolerance, on a simulator or on hardware.",
+    "Write the methods section so a stranger could repeat it."
+   ],
+   "why": "Proof of capability, and the strongest single item a QC portfolio can carry.",
+   "sources": [
+    {
+     "name": "IBM Quantum Learning, course catalogue",
+     "url": "https://learning.quantum.ibm.com/catalog/courses"
+    }
+   ],
+   "workbook": {
+    "sets": 0,
+    "per_set": 0,
+    "questions": 0,
+    "answer_key": false
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 0,
+     "kind": "deliverable evidence, one line per item, each with a link or a date"
+    },
+    "p2": {
+     "items": 1,
+     "minutes": 0,
+     "kind": "one written review: what was done, what was measured, what was rejected and why"
+    },
+    "pass": "Paper 1 passes only when all 12 evidence lines pass and each one can be opened by someone else. Paper 2 passes when the review states a method, a measured number with its uncertainty, and a rejection."
+   },
+   "pass": "Paper 1 passes only when all 12 evidence lines pass and each one can be opened by someone else. Paper 2 passes when the review states a method, a measured number with its uncertainty, and a rejection.",
+   "links": {
+    "wb": "14Imc3qS--mHMZ7hoJbSRFA8AScAP7DuR",
+    "p1": "1tR-wCPV7Y4IUlArR0yYLA0EoE4Ko7bI5",
+    "p2": "1tR-wCPV7Y4IUlArR0yYLA0EoE4Ko7bI5"
+   },
+   "lectures": [
+    {
+     "title": "How to Teleport a Quantum State You Cannot Read",
+     "channel": "Physics Papers",
+     "url": "https://www.youtube.com/watch?v=d0kjHzNK_aI",
+     "len": 459,
+     "ranges": [
+      {
+       "topic": "the 1993 teleportation paper read end to end: its claim, the circuit it uses, and the figure it reports",
+       "start": "0:00",
+       "end": "7:39",
+       "url": "https://www.youtube.com/watch?v=d0kjHzNK_aI&t=0"
+      }
+     ],
+     "note": "English audio, stated plainly: no Hindi lecture on reproducing a paper was verified for this rung."
+    }
+   ],
+   "gaps": [
+    {
+     "topic": "reproducing a figure against a tolerance written in advance",
+     "reason": "no verified lecture drills the tolerance step; the workbook does, set by set"
+    }
+   ],
+   "challenge": "One published result reproduced with code, the two figures side by side, a discrepancy analysis"
+  },
+  {
+   "id": "G2",
+   "stage": "S4",
+   "stageName": "Stage 4 - Career practice",
+   "title": "Open-source contribution",
+   "klass": "Practitioner (portfolio)",
+   "prereq": [
+    "Q1",
+    "U10"
+   ],
+   "hours": 20,
+   "xp": 200,
+   "xpParts": {
+    "entry": 40,
+    "sets": 80,
+    "papers": 80
+   },
+   "studies": [
+    "Read a real repository and find a real issue.",
+    "Submit a pull request that gets reviewed and merged.",
+    "Answer the review, and record what changed."
+   ],
+   "why": "Hiring managers read merged pull requests. Sources: the Qiskit project is public and accepts contributions; the certification objectives assume working Qiskit code.",
+   "sources": [
+    {
+     "name": "Qiskit open-source SDK repository",
+     "url": "https://github.com/Qiskit/qiskit"
+    }
+   ],
+   "workbook": {
+    "sets": 0,
+    "per_set": 0,
+    "questions": 0,
+    "answer_key": false
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 0,
+     "kind": "deliverable evidence, one line per item, each with a link or a date"
+    },
+    "p2": {
+     "items": 1,
+     "minutes": 0,
+     "kind": "one written review: what was done, what was measured, what was rejected and why"
+    },
+    "pass": "Paper 1 passes only when all 12 evidence lines pass and each one can be opened by someone else. Paper 2 passes when the review states a method, a measured number with its uncertainty, and a rejection."
+   },
+   "pass": "Paper 1 passes only when all 12 evidence lines pass and each one can be opened by someone else. Paper 2 passes when the review states a method, a measured number with its uncertainty, and a rejection.",
+   "links": {
+    "wb": "1zEVxLmty6pyrAM24CtV0MH3_kFbSYqOl",
+    "p1": "1BTdFYbiJVc-olEKPzUqM_ErotiDmLdqE",
+    "p2": "1sMuJ0bTfULmM22xcho67Ngi4TzMzwFnl"
+   },
+   "lectures": [
+    {
+     "title": "Pull Requests in Git | Git and GitHub Fundamentals | Ep.11",
+     "channel": "Anurag Singh ProCodrr",
+     "url": "https://www.youtube.com/watch?v=1akLzbfK0XU",
+     "len": 640,
+     "ranges": [
+      {
+       "topic": "a pull request end to end: branch, change, open the request, review, merge",
+       "start": "0:00",
+       "end": "10:40",
+       "url": "https://www.youtube.com/watch?v=1akLzbfK0XU&t=0"
+      }
+     ],
+     "note": "Hindi audio, verified from the video's own caption track (hi, automatic)."
+    }
+   ],
+   "gaps": [
+    {
+     "topic": "choosing a repository and an issue the maintainers actually want",
+     "reason": "no verified lecture covers that judgement; the workbook drills it"
+    }
+   ],
+   "challenge": "One merged pull request, linked from the portfolio"
+  },
+  {
+   "id": "G3",
+   "stage": "S4",
+   "stageName": "Stage 4 - Career practice",
+   "title": "Certification and portfolio",
+   "klass": "Practitioner (credential)",
+   "prereq": [
+    "G1",
+    "G2",
+    "Q7"
+   ],
+   "hours": 20,
+   "xp": 200,
+   "xpParts": {
+    "entry": 40,
+    "sets": 80,
+    "papers": 80
+   },
+   "studies": [
+    "Sit the IBM Certified Quantum Computation using Qiskit v2.X Developer - Associate exam: 68 questions, 47 to pass, 90 minutes.",
+    "Cover the eight published sections, from Pauli operators and quantum operations through circuits, primitives, results analysis and OpenQASM 3.",
+    "Assemble the repositories and the reproduced result into one portfolio."
+   ],
+   "why": "This is the one credential employers screen on, and its objectives are a public checklist of what a QC job expects.",
+   "sources": [
+    {
+     "name": "IBM Certified Quantum Computation using Qiskit v2.X Developer - Associate, exam objectives",
+     "url": "https://www.ibm.com/training/certification/ibm-certified-quantum-computation-using-qiskit-v2x-developer-associate-C9008400"
+    }
+   ],
+   "workbook": {
+    "sets": 0,
+    "per_set": 0,
+    "questions": 0,
+    "answer_key": false
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 0,
+     "kind": "deliverable evidence, one line per item, each with a link or a date"
+    },
+    "p2": {
+     "items": 1,
+     "minutes": 0,
+     "kind": "one written review: what was done, what was measured, what was rejected and why"
+    },
+    "pass": "Paper 1 passes only when all 12 evidence lines pass and each one can be opened by someone else. Paper 2 passes when the review states a method, a measured number with its uncertainty, and a rejection."
+   },
+   "pass": "Paper 1 passes only when all 12 evidence lines pass and each one can be opened by someone else. Paper 2 passes when the review states a method, a measured number with its uncertainty, and a rejection.",
+   "links": {
+    "wb": "1NisHBuCzzgo5rhgfktFVSb_40EzOhWph",
+    "p1": "1N3H3z4YqGl9KN6wlqXA9ZfOjmHzq5hAJ",
+    "p2": "1xkgejOUyW2EQ7BhqmzeUj2FsnCbfPBlr"
+   },
+   "lectures": [
+    {
+     "title": "Qiskit Developer Certification 2.0: How to Prepare",
+     "channel": "Qiskit",
+     "url": "https://www.youtube.com/watch?v=FbSvk2krtSk",
+     "len": 147,
+     "ranges": [
+      {
+       "topic": "what the exam tests, the resources it names, and how to prepare",
+       "start": "0:00",
+       "end": "2:27",
+       "url": "https://www.youtube.com/watch?v=FbSvk2krtSk&t=0"
+      }
+     ],
+     "note": "English audio from the official Qiskit channel; no Hindi lecture on this exam was verified."
+    }
+   ],
+   "gaps": [
+    {
+     "topic": "exam practice questions and the recorded teach-back",
+     "reason": "no verified lecture covers them; the workbook carries the practice sets"
+    }
+   ],
+   "challenge": "Six to eight public repositories, exam passed, one recorded teach-back"
+  },
+  {
+   "id": "G4",
+   "stage": "S4",
+   "stageName": "Stage 4 - Career practice",
+   "title": "Lab practice and safety",
+   "klass": "Practitioner (lab)",
+   "prereq": [
+    "U7",
+    "Q8"
+   ],
+   "hours": 12,
+   "xp": 120,
+   "xpParts": {
+    "entry": 24,
+    "sets": 48,
+    "papers": 48
+   },
+   "studies": [
+    "Cryogenics handling and what a dilution refrigerator will do to you if handled wrong.",
+    "Vacuum practice, cleanroom and ESD protocol, RF safety, lockout.",
+    "Measurement discipline: one change at a time, log before you change."
+   ],
+   "why": "Nobody touches a dilution refrigerator without this, and a QC role is a lab role.",
+   "sources": [
+    {
+     "name": "IBM Quantum documentation, calibration jobs",
+     "url": "https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/calibration-jobs"
+    }
+   ],
+   "workbook": {
+    "sets": 0,
+    "per_set": 0,
+    "questions": 0,
+    "answer_key": false
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 0,
+     "kind": "deliverable evidence, one line per item, each with a link or a date"
+    },
+    "p2": {
+     "items": 1,
+     "minutes": 0,
+     "kind": "one written review: what was done, what was measured, what was rejected and why"
+    },
+    "pass": "Paper 1 passes only when all 12 evidence lines pass and each one can be opened by someone else. Paper 2 passes when the review states a method, a measured number with its uncertainty, and a rejection."
+   },
+   "pass": "Paper 1 passes only when all 12 evidence lines pass and each one can be opened by someone else. Paper 2 passes when the review states a method, a measured number with its uncertainty, and a rejection.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  },
+  {
+   "id": "G5",
+   "stage": "S4",
+   "stageName": "Stage 4 - Career practice",
+   "title": "Documentation and data integrity",
+   "klass": "Practitioner (lab)",
+   "prereq": [
+    "G2"
+   ],
+   "hours": 12,
+   "xp": 120,
+   "xpParts": {
+    "entry": 24,
+    "sets": 48,
+    "papers": 48
+   },
+   "studies": [
+    "Standard operating procedure writing.",
+    "Run logs, version control of experiments, reproducibility, data retention."
+   ],
+   "why": "QC work is audited. Documentation is not paperwork around the job, it is the job.",
+   "sources": [
+    {
+     "name": "IBM Quantum documentation, calibration jobs",
+     "url": "https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/calibration-jobs"
+    }
+   ],
+   "workbook": {
+    "sets": 0,
+    "per_set": 0,
+    "questions": 0,
+    "answer_key": false
+   },
+   "papers": {
+    "p1": {
+     "items": 12,
+     "minutes": 0,
+     "kind": "deliverable evidence, one line per item, each with a link or a date"
+    },
+    "p2": {
+     "items": 1,
+     "minutes": 0,
+     "kind": "one written review: what was done, what was measured, what was rejected and why"
+    },
+    "pass": "Paper 1 passes only when all 12 evidence lines pass and each one can be opened by someone else. Paper 2 passes when the review states a method, a measured number with its uncertainty, and a rejection."
+   },
+   "pass": "Paper 1 passes only when all 12 evidence lines pass and each one can be opened by someone else. Paper 2 passes when the review states a method, a measured number with its uncertainty, and a rejection.",
+   "links": {
+    "wb": "",
+    "p1": "",
+    "p2": ""
+   },
+   "lectures": [],
+   "gaps": [],
+   "challenge": "Chapter artefact: workbook done, both papers at pass mark, and one written note of what was hardest and why."
+  }
+ ],
+ "stages": [
+  {
+   "id": "S0",
+   "name": "Stage 0 - School base",
+   "xp": 1160
+  },
+  {
+   "id": "S1",
+   "name": "Stage 1 - Class 11 and 12",
+   "xp": 1640
+  },
+  {
+   "id": "S2",
+   "name": "Stage 2 - Undergraduate core",
+   "xp": 2870
+  },
+  {
+   "id": "S3",
+   "name": "Stage 3 - Quantum computing",
+   "xp": 2620
+  },
+  {
+   "id": "S4",
+   "name": "Stage 4 - Career practice",
+   "xp": 940
+  }
+ ],
+ "totalHours": 923,
+ "totalXp": 9230,
+ "ranks": [
+  [
+   "Rookie",
+   0
+  ],
+  [
+   "Apprentice",
+   1200
+  ],
+  [
+   "Analyst",
+   2500
+  ],
+  [
+   "Specialist",
+   4000
+  ],
+  [
+   "Engineer",
+   5500
+  ],
+  [
+   "Senior",
+   7000
+  ],
+  [
+   "Master",
+   8500
+  ]
+ ]
+};
+var KEY='qc-quest-v2';
+var S = JSON.parse(localStorage.getItem(KEY) || '{}');
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+function part(id,k){ return !!(S[id] && S[id][k]); }
+function chXp(c){ var p=c.xpParts, x=0; if(part(c.id,'entry'))x+=p.entry; if(part(c.id,'sets'))x+=p.sets; if(part(c.id,'papers'))x+=p.papers; return x; }
+function cleared(c){ return part(c.id,'entry')&&part(c.id,'sets')&&part(c.id,'papers'); }
+function totalXp(){ return D.chapters.reduce(function(a,c){return a+chXp(c);},0); }
+function rankOf(x){ var r=D.ranks[0][0]; for(var i=0;i<D.ranks.length;i++){ if(x>=D.ranks[i][1]) r=D.ranks[i][0]; } return r; }
+function nextRank(x){ for(var i=0;i<D.ranks.length;i++){ if(x<D.ranks[i][1]) return D.ranks[i]; } return null; }
+function stageXp(sid){ return D.chapters.filter(function(c){return c.stage===sid;}).reduce(function(a,c){return a+chXp(c);},0); }
+function stageTotal(sid){ return D.chapters.filter(function(c){return c.stage===sid;}).reduce(function(a,c){return a+c.xp;},0); }
+function stageOpen(sid){ var i=D.stages.findIndex(function(s){return s.id===sid;}); if(i<=0) return true; var prev=D.stages[i-1]; return stageXp(prev.id) >= stageTotal(prev.id)*0.5; }
+function unlocked(c){ if(!stageOpen(c.stage)) return false; return c.prereq.every(function(p){ var q=D.chapters.find(function(x){return x.id===p;}); return q? cleared(q) : true; }); }
+function hdr(){ var x=totalXp(), nr=nextRank(x);
+  document.getElementById('xp').textContent = x.toLocaleString()+' / '+D.totalXp.toLocaleString()+' XP';
+  document.getElementById('rank').textContent = rankOf(x);
+  document.getElementById('lvl').textContent = 'Level '+(Math.floor(x/400)+1)+(nr? ' · next '+nr[0]+' at '+nr[1]:' · top rank');
+  document.getElementById('fill').style.width = (100*x/D.totalXp).toFixed(1)+'%';
+}
+function esc(s){ return String(s).replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m];}); }
+function home(){
+  var x=totalXp(), clearedN=D.chapters.filter(cleared).length;
+  var h='<div class="card hero"><h1>QC Quest</h1><p class="small">'+D.chapters.length+' chapters, '+D.totalHours+' study hours. '+clearedN+' cleared. '+x.toLocaleString()+' of '+D.totalXp.toLocaleString()+' XP earned.</p>'
+   +'<div class="btns"><a class="btn" href="#next">Next up</a><a class="btn ghost" href="#ranks">Ranks</a><button class="btn ghost" onclick="resetAll()">Reset</button></div></div>';
+  h+='<h2>Stages</h2>';
+  D.stages.forEach(function(s){
+    var tot=stageTotal(s.id), got=stageXp(s.id), open=stageOpen(s.id);
+    var n=D.chapters.filter(function(c){return c.stage===s.id && cleared(c);}).length, all=D.chapters.filter(function(c){return c.stage===s.id;}).length;
+    h+='<div class="stage"><h3>'+esc(s.name)+'</h3><div class="small">'+n+' of '+all+' chapters cleared · '+got+' / '+tot+' XP'+(open?'':' · locked until the stage before is half cleared')+'</div><div class="bar"><i style="width:'+(100*got/tot).toFixed(0)+'%"></i></div></div>';
+  });
+  h+='<h2>Chapters</h2>';
+  D.chapters.forEach(function(c){
+    var st = cleared(c)? 'done' : (unlocked(c)? '' : 'locked');
+    var pill = cleared(c)? '<span class="pill done">cleared</span>' : (unlocked(c)? '<span class="pill next">open</span>' : '<span class="pill lock">locked</span>');
+    h+='<a class="row '+st+'" href="#c/'+c.id+'"><span class="id">'+c.id+'</span><span class="t"><b>'+esc(c.title)+'</b><span>'+esc(c.klass)+' · '+c.hours+' h · '+chXp(c)+'/'+c.xp+' XP</span></span>'+pill+'</a>';
+  });
+  document.getElementById('app').innerHTML=h; hdr();
+}
+function chapter(id){
+  var c=D.chapters.find(function(x){return x.id===id;}); if(!c){ location.hash=''; return; }
+  var p=c.xpParts, open=unlocked(c);
+  var h='<a class="back" href="#">&larr; all chapters</a><h1>'+esc(c.title)+'</h1><p class="small">'+esc(c.stageName)+' · '+esc(c.klass)+' · '+c.hours+' hours · '+c.xp+' XP</p>';
+  h+='<div class="card"><span class="chip">'+esc(c.klass)+'</span><span class="chip xp">'+chXp(c)+' / '+c.xp+' XP</span><span class="chip '+(open?'':'warn')+'">'+(open?'open':'locked')+'</span>';
+  h+='<p class="small"><b>Prerequisites:</b> '+(c.prereq.length? c.prereq.map(function(p){var q=D.chapters.find(function(x){return x.id===p;});return '<a class="back" href="#c/'+p+'">'+p+'</a>'+(q&&cleared(q)?' (cleared)':'');}).join(', ') : 'none')+'</p>';
+  h+='<p class="small"><b>Why it is in a QC career:</b> '+esc(c.why)+'</p></div>';
+  h+='<h2>What is studied</h2><div class="card"><ul>'+c.studies.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></div>';
+  h+='<h2>Video time spans</h2>';
+  if(c.lectures.length){
+    c.lectures.forEach(function(l){
+      h+='<div class="lec"><a href="'+l.url+'" target="_blank" rel="noopener">'+esc(l.title)+'</a><div class="small">'+esc(l.channel)+(l.note? ' · '+esc(l.note):'')+'</div>';
+      l.ranges.forEach(function(r){ h+='<a class="range" href="'+r.url+'" target="_blank" rel="noopener">'+r.start+' - '+r.end+' · '+esc(r.topic)+'</a>'; });
+      h+='</div>';
+    });
+  } else {
+    h+='<div class="card small">No verified lecture for this chapter yet. The workbook carries it, and a lecture is added only when one passes the same language and length check.</div>';
+  }
+  if(c.gaps && c.gaps.length){ h+='<div class="card"><div class="gap">Not covered by a verified lecture: '+c.gaps.map(function(g){return esc(g.topic);}).join('; ')+'. The workbook carries these.</div></div>'; }
+  h+='<h2>Workbook and papers</h2><div class="card">';
+  var wb=c.workbook;
+  h+='<p class="small"><b>Workbook:</b> '+(wb.questions? wb.sets+' sets of '+wb.per_set+' questions, '+wb.questions+' in all'+(wb.answer_key?', with answer key':', no answer key') : 'none, this chapter is judged on artefacts')+'</p>';
+  h+='<p class="small"><b>Paper 1:</b> '+c.papers.p1.items+' items'+(c.papers.p1.minutes?', '+c.papers.p1.minutes+' minutes':'')+' · '+esc(c.papers.p1.kind)+'</p>';
+  h+='<p class="small"><b>Paper 2:</b> '+c.papers.p2.items+' items'+(c.papers.p2.minutes?', '+c.papers.p2.minutes+' minutes':'')+' · '+esc(c.papers.p2.kind)+'</p>';
+  h+='<p class="small"><b>Pass rule:</b> '+esc(c.pass)+'</p>';
+  var lk=[];
+  if(c.links.wb) lk.push('<a class="btn ghost" href="https://drive.google.com/file/d/'+c.links.wb+'/view" target="_blank" rel="noopener">Workbook PDF</a>');
+  if(c.links.p1) lk.push('<a class="btn ghost" href="https://drive.google.com/file/d/'+c.links.p1+'/view" target="_blank" rel="noopener">Paper 1 PDF</a>');
+  if(c.links.p2) lk.push('<a class="btn ghost" href="https://drive.google.com/file/d/'+c.links.p2+'/view" target="_blank" rel="noopener">Paper 2 PDF</a>');
+  if(!lk.length) lk.push('<span class="small">PDFs for this chapter are in production; the spec above is final.</span>');
+  h+='<div class="btns">'+lk.join('')+'</div></div>';
+  h+='<h2>Challenge</h2><div class="card"><p class="small">'+esc(c.challenge)+'</p></div>';
+  h+='<h2>Mark progress</h2><div class="card"><div class="btns">'
+    +'<button class="btn '+(part(c.id,'entry')?'':'ghost')+'" onclick="mark(\''+c.id+'\',\'entry\')">'+(part(c.id,'entry')?'✓ ':'')+'Entry test · '+p.entry+' XP</button>'
+    +'<button class="btn '+(part(c.id,'sets')?'':'ghost')+'" onclick="mark(\''+c.id+'\',\'sets\')">'+(part(c.id,'sets')?'✓ ':'')+'Workbook sets · '+p.sets+' XP</button>'
+    +'<button class="btn '+(part(c.id,'papers')?'':'ghost')+'" onclick="mark(\''+c.id+'\',\'papers\')">'+(part(c.id,'papers')?'✓ ':'')+'Both papers · '+p.papers+' XP</button>'
+    +'</div><p class="small" style="margin-top:10px">Mark a part only when it is actually done. XP is a record of work, not a score to farm.</p></div>';
+  h+='<h2>Source</h2><div class="card small">'+c.sources.map(function(s){return '<div>'+esc(s.name)+'<br><a class="back" href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.url)+'</a></div>';}).join('<div style="height:8px"></div>')+'</div>';
+  document.getElementById('app').innerHTML=h; hdr();
+}
+function ranks(){
+  var x=totalXp();
+  var h='<a class="back" href="#">&larr; home</a><h1>Ranks</h1><div class="card">';
+  D.ranks.forEach(function(r){ h+='<div class="row '+(x>=r[1]?'done':'locked')+'"><span class="id">'+r[1]+'</span><span class="t"><b>'+r[0]+'</b><span>'+(x>=r[1]?'reached':'needs '+r[1]+' XP')+'</span></span></div>'; });
+  h+='</div>'; document.getElementById('app').innerHTML=h; hdr();
+}
+function nextUp(){
+  var c=D.chapters.find(function(c){ return unlocked(c) && !cleared(c); });
+  if(c) location.hash='#c/'+c.id; else location.hash='';
+}
+function mark(id,k){ S[id]=S[id]||{}; S[id][k]=!S[id][k]; save(); chapter(id); }
+function resetAll(){ if(confirm('Reset all progress on this device?')){ S={}; save(); home(); } }
+function route(){
+  var h=location.hash;
+  if(h.indexOf('#c/')===0) chapter(h.slice(3));
+  else if(h==='#ranks') ranks();
+  else if(h==='#next') nextUp();
+  else home();
+}
+window.addEventListener('hashchange', route); route();
+</script></body></html>
