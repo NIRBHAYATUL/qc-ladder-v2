@@ -16867,43 +16867,511 @@ var D = {
    },
    "pass": "Paper 1 passes only when all 12 evidence lines pass and each one can be opened by someone else. Paper 2 passes when the review states a method, a measured number with its uncertainty, and a rejection.",
    "links": {
-    "wb": "1NisHBuCzzgo5rhgfktFVSb_40EzOhWph",
-    "p1": "1N3H3z4YqGl9KN6wlqXA9ZfOjmHzq5hAJ",
-    "p2": "1xkgejOUyW2EQ7BhqmzeUj2FsnCbfPBlr"
+    "wb": "1_XvjuSIYYdQGC0v7Tu_V2mU1IVIaBy3W",
+    "p1": "1CsmDNDqq7gLlEfxP6wtknv3ljsJCGaVd",
+    "p2": "1VNcAlfKMluMiKUruTuVtCjoKcnDtT8M0"
    },
    "lectures": [
     {
-     "title": "Qiskit Developer Certification 2.0: How to Prepare",
-     "channel": "Qiskit",
-     "url": "https://www.youtube.com/watch?v=FbSvk2krtSk",
-     "len": 147,
+     "title": "Maximizing Performance on Noisy Quantum Devices (error mitigation)",
+     "channel": "Qiskit Global Summer School 2024, Pedro Rivero",
+     "url": "https://www.youtube.com/watch?v=l5V8J_yMEis",
+     "len": 3916,
      "ranges": [
       {
-       "topic": "what the exam tests, the resources it names, and how to prepare",
-       "start": "0:00",
-       "end": "2:27",
-       "url": "https://www.youtube.com/watch?v=FbSvk2krtSk&t=0"
+       "topic": "Why noise needs an interim answer today, and what fault tolerance would change",
+       "start": "0:05",
+       "end": "3:10",
+       "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=5"
+      },
+      {
+       "topic": "Suppression, mitigation and correction side by side: what each one costs and what each can do today",
+       "start": "3:10",
+       "end": "7:44",
+       "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=190"
+      },
+      {
+       "topic": "Dynamical decoupling: turning idle time into identity-equivalent sequences, and the gate-error trade-off",
+       "start": "10:03",
+       "end": "15:25",
+       "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=603"
+      },
+      {
+       "topic": "Pauli twirling: sandwiching gates between random Paulis so the noise becomes Pauli noise",
+       "start": "18:29",
+       "end": "23:04",
+       "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=1109"
+      },
+      {
+       "topic": "Why Pauli noise is easier to handle, and how twirling is configured in Runtime",
+       "start": "23:04",
+       "end": "29:12",
+       "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=1384"
+      },
+      {
+       "topic": "Readout error as a matrix, and why inverting it stops being feasible",
+       "start": "29:12",
+       "end": "33:49",
+       "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=1752"
+      },
+      {
+       "topic": "T-Rex and measurement noise learning: the X-before-measure trick and the shots it costs",
+       "start": "33:49",
+       "end": "37:42",
+       "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=2029"
+      },
+      {
+       "topic": "Zero-noise extrapolation: scaling the noise up and extrapolating back to zero",
+       "start": "37:42",
+       "end": "41:30",
+       "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=2262"
+      },
+      {
+       "topic": "Pulse stretching, unitary folding and the assumptions each amplification needs",
+       "start": "41:30",
+       "end": "46:52",
+       "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=2490"
+      },
+      {
+       "topic": "Resilience levels: what level 0, 1 and 2 turn on, in one code block",
+       "start": "60:42",
+       "end": "64:32",
+       "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=3642"
       }
      ],
-     "note": "English audio from the official Qiskit channel; no Hindi lecture on this exam was verified."
+     "note": "English audio, English slides"
+    },
+    {
+     "title": "Transforming Quantum Circuits using Qiskit's Transpiler",
+     "channel": "Qiskit Global Summer School, Matthew Treinish",
+     "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE",
+     "len": 2740,
+     "ranges": [
+      {
+       "topic": "Why a circuit has to be compiled: an abstract circuit against a device with a fixed basis",
+       "start": "0:52",
+       "end": "3:57",
+       "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=52"
+      },
+      {
+       "topic": "The three constraints: basis gates, connectivity, and coherence times",
+       "start": "3:57",
+       "end": "9:22",
+       "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=237"
+      },
+      {
+       "topic": "Passes and pass managers: init, layout, routing, translation, optimisation, scheduling",
+       "start": "14:00",
+       "end": "16:19",
+       "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=840"
+      },
+      {
+       "topic": "Layout: choosing physical qubits with VF2 and Sabre, and why the choice matters",
+       "start": "20:09",
+       "end": "25:33",
+       "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=1209"
+      },
+      {
+       "topic": "Routing: inserting swaps so the circuit fits the connectivity",
+       "start": "25:33",
+       "end": "31:47",
+       "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=1533"
+      },
+      {
+       "topic": "Translation: rewriting every gate into the device's basis",
+       "start": "31:47",
+       "end": "35:40",
+       "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=1907"
+      },
+      {
+       "topic": "Optimisation: consolidating single-qubit unitaries and two-qubit blocks",
+       "start": "35:40",
+       "end": "41:06",
+       "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=2140"
+      },
+      {
+       "topic": "Commutative cancellation, scheduling, and what the built-ins leave to you",
+       "start": "41:06",
+       "end": "44:58",
+       "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=2466"
+      }
+     ],
+     "note": "English audio, English slides"
+    },
+    {
+     "title": "An Introduction to Qiskit Runtime Primitives Version 2",
+     "channel": "Qiskit Global Summer School 2024, Chris Wood",
+     "url": "https://www.youtube.com/watch?v=OuYz02clnx4",
+     "len": 2645,
+     "ranges": [
+      {
+       "topic": "The two primitives: Sampler for measurement outcomes, Estimator for expectation values",
+       "start": "0:51",
+       "end": "1:38",
+       "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=51"
+      },
+      {
+       "topic": "What version 2 changed: one run method, Pubs, and many inputs in one call",
+       "start": "1:38",
+       "end": "3:09",
+       "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=98"
+      },
+      {
+       "topic": "Sampler results and results analysis: the PrimitiveResult object, the data bin and bit arrays",
+       "start": "6:12",
+       "end": "9:19",
+       "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=372"
+      },
+      {
+       "topic": "Why a Sampler takes only ISA circuits, and how transpilation gets you there",
+       "start": "9:19",
+       "end": "10:53",
+       "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=559"
+      },
+      {
+       "topic": "Estimator Pubs: an ISA circuit plus observables, and no measurements",
+       "start": "16:18",
+       "end": "19:22",
+       "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=978"
+      },
+      {
+       "topic": "Estimator results: expectation values and standard errors from the data bin",
+       "start": "19:22",
+       "end": "21:38",
+       "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=1162"
+      },
+      {
+       "topic": "Broadcasting: how observable and parameter arrays decide the result shape",
+       "start": "21:38",
+       "end": "25:29",
+       "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=1298"
+      },
+      {
+       "topic": "Options on the primitives: resilience level and the twirling controls it turns on",
+       "start": "33:55",
+       "end": "36:12",
+       "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=2035"
+      },
+      {
+       "topic": "Mitigation options on the estimator, zero-noise extrapolation, and the three resilience levels",
+       "start": "41:34",
+       "end": "43:54",
+       "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=2494"
+      }
+     ],
+     "note": "English audio, English slides"
+    },
+    {
+     "title": "Programming Quantum Computers",
+     "channel": "Qiskit Global Summer School 2026, Ibrahim Shehzad",
+     "url": "https://www.youtube.com/watch?v=47loAu08F2w",
+     "len": 2025,
+     "ranges": [
+      {
+       "topic": "Pauli operators and quantum operations: single-qubit gates on the Bloch sphere, and Pauli operators as matrices",
+       "start": "0:52",
+       "end": "4:45",
+       "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=52"
+      },
+      {
+       "topic": "Universal gate sets and the Clifford group",
+       "start": "4:45",
+       "end": "6:16",
+       "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=285"
+      },
+      {
+       "topic": "Error rates and depth: why shallow circuits are what today's hardware rewards",
+       "start": "7:03",
+       "end": "9:21",
+       "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=423"
+      },
+      {
+       "topic": "Building two logically equivalent circuits and pulling results off the simulator",
+       "start": "10:09",
+       "end": "15:33",
+       "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=609"
+      },
+      {
+       "topic": "Measuring, plotting counts, and reading shot noise in the histogram",
+       "start": "15:33",
+       "end": "19:25",
+       "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=933"
+      },
+      {
+       "topic": "Transpiling with an optimisation level and a pass manager, and the basis-gate circuit it returns",
+       "start": "25:37",
+       "end": "30:15",
+       "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=1537"
+      },
+      {
+       "topic": "Depth and two-qubit gate count before and after, and what a transpiler does not fix",
+       "start": "30:15",
+       "end": "33:20",
+       "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=1815"
+      }
+     ],
+     "note": "English audio, English slides and live notebook"
     }
    ],
    "gaps": [
     {
-     "topic": "exam practice questions and the recorded teach-back",
-     "reason": "no verified lecture covers them; the workbook carries the practice sets"
+     "topic": "OpenQASM 3",
+     "reason": "The exam lists an OpenQASM 3 section; no lecture in this set teaches it and no verified English lecture on it was found. The workbook sends you to the IBM documentation page for that section instead."
+    },
+    {
+     "topic": "The exam and the portfolio",
+     "reason": "No lecture can sit the exam or assemble your portfolio. The workbook turns both into a dated log: the booking, the practice scores, the score report, and the three links the portfolio has to carry."
+    },
+    {
+     "topic": "No Hindi lecture on the Qiskit v2 certification",
+     "reason": "Searched at length; nothing in Hindi covers this exam or the Qiskit runtime API. All four lectures here are English audio with English slides."
+    },
+    {
+     "topic": "A single 1-3 hour one-shot for the whole exam scope",
+     "reason": "No such lecture exists: the exam spans eight sections and the longest single Qiskit lecture found is 65 minutes. The chapter is covered by a set of four lectures, labelled below, and this is declared rather than padded with an unrelated long course."
     }
    ],
-   "note": "",
-   "board": "Hindi audio, board unverified",
-   "challenge": "Six to eight public repositories, exam passed, one recorded teach-back",
+   "note": "Practitioner credential chapter: 0 workbook questions, 12 evidence lines and one written review. Four English lectures from Qiskit itself totalling about 3h11: error mitigation 65 min, the transpiler 46 min, the version 2 primitives 44 min, and programming quantum computers 34 min. No Hindi lecture exists and no single 1-3 hour one-shot covers the exam scope; both are declared as gaps. Slides checked from real frames of all four. This chapter is passed by a score report and a portfolio, not by recall.",
+   "board": "English audio, English board",
+   "challenge": "Sit the IBM Qiskit v2.X Developer Associate exam and assemble the portfolio: two dated timed practice sets, the per-section score report, a primitives cheat sheet written from memory, and three linked artefacts each with one number",
    "topics": [
     {
-     "name": "what the exam tests, the resources it names, and how to prepare",
-     "video": "FbSvk2krtSk",
-     "start": 0,
-     "end": 147,
-     "url": "https://www.youtube.com/watch?v=FbSvk2krtSk&t=0"
+     "name": "Why noise needs an interim answer today, and what fault tolerance would change",
+     "video": "l5V8J_yMEis",
+     "start": 5,
+     "end": 190,
+     "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=5"
+    },
+    {
+     "name": "Suppression, mitigation and correction side by side: what each one costs and what each can do today",
+     "video": "l5V8J_yMEis",
+     "start": 190,
+     "end": 464,
+     "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=190"
+    },
+    {
+     "name": "Dynamical decoupling: turning idle time into identity-equivalent sequences, and the gate-error trade-off",
+     "video": "l5V8J_yMEis",
+     "start": 603,
+     "end": 925,
+     "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=603"
+    },
+    {
+     "name": "Pauli twirling: sandwiching gates between random Paulis so the noise becomes Pauli noise",
+     "video": "l5V8J_yMEis",
+     "start": 1109,
+     "end": 1384,
+     "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=1109"
+    },
+    {
+     "name": "Why Pauli noise is easier to handle, and how twirling is configured in Runtime",
+     "video": "l5V8J_yMEis",
+     "start": 1384,
+     "end": 1752,
+     "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=1384"
+    },
+    {
+     "name": "Readout error as a matrix, and why inverting it stops being feasible",
+     "video": "l5V8J_yMEis",
+     "start": 1752,
+     "end": 2029,
+     "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=1752"
+    },
+    {
+     "name": "T-Rex and measurement noise learning: the X-before-measure trick and the shots it costs",
+     "video": "l5V8J_yMEis",
+     "start": 2029,
+     "end": 2262,
+     "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=2029"
+    },
+    {
+     "name": "Zero-noise extrapolation: scaling the noise up and extrapolating back to zero",
+     "video": "l5V8J_yMEis",
+     "start": 2262,
+     "end": 2490,
+     "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=2262"
+    },
+    {
+     "name": "Pulse stretching, unitary folding and the assumptions each amplification needs",
+     "video": "l5V8J_yMEis",
+     "start": 2490,
+     "end": 2812,
+     "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=2490"
+    },
+    {
+     "name": "Resilience levels: what level 0, 1 and 2 turn on, in one code block",
+     "video": "l5V8J_yMEis",
+     "start": 3642,
+     "end": 3872,
+     "url": "https://www.youtube.com/watch?v=l5V8J_yMEis&t=3642"
+    },
+    {
+     "name": "Why a circuit has to be compiled: an abstract circuit against a device with a fixed basis",
+     "video": "MvX5OUK-tbE",
+     "start": 52,
+     "end": 237,
+     "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=52"
+    },
+    {
+     "name": "The three constraints: basis gates, connectivity, and coherence times",
+     "video": "MvX5OUK-tbE",
+     "start": 237,
+     "end": 562,
+     "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=237"
+    },
+    {
+     "name": "Passes and pass managers: init, layout, routing, translation, optimisation, scheduling",
+     "video": "MvX5OUK-tbE",
+     "start": 840,
+     "end": 979,
+     "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=840"
+    },
+    {
+     "name": "Layout: choosing physical qubits with VF2 and Sabre, and why the choice matters",
+     "video": "MvX5OUK-tbE",
+     "start": 1209,
+     "end": 1533,
+     "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=1209"
+    },
+    {
+     "name": "Routing: inserting swaps so the circuit fits the connectivity",
+     "video": "MvX5OUK-tbE",
+     "start": 1533,
+     "end": 1907,
+     "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=1533"
+    },
+    {
+     "name": "Translation: rewriting every gate into the device's basis",
+     "video": "MvX5OUK-tbE",
+     "start": 1907,
+     "end": 2140,
+     "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=1907"
+    },
+    {
+     "name": "Optimisation: consolidating single-qubit unitaries and two-qubit blocks",
+     "video": "MvX5OUK-tbE",
+     "start": 2140,
+     "end": 2466,
+     "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=2140"
+    },
+    {
+     "name": "Commutative cancellation, scheduling, and what the built-ins leave to you",
+     "video": "MvX5OUK-tbE",
+     "start": 2466,
+     "end": 2698,
+     "url": "https://www.youtube.com/watch?v=MvX5OUK-tbE&t=2466"
+    },
+    {
+     "name": "The two primitives: Sampler for measurement outcomes, Estimator for expectation values",
+     "video": "OuYz02clnx4",
+     "start": 51,
+     "end": 98,
+     "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=51"
+    },
+    {
+     "name": "What version 2 changed: one run method, Pubs, and many inputs in one call",
+     "video": "OuYz02clnx4",
+     "start": 98,
+     "end": 189,
+     "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=98"
+    },
+    {
+     "name": "Sampler results and results analysis: the PrimitiveResult object, the data bin and bit arrays",
+     "video": "OuYz02clnx4",
+     "start": 372,
+     "end": 559,
+     "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=372"
+    },
+    {
+     "name": "Why a Sampler takes only ISA circuits, and how transpilation gets you there",
+     "video": "OuYz02clnx4",
+     "start": 559,
+     "end": 653,
+     "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=559"
+    },
+    {
+     "name": "Estimator Pubs: an ISA circuit plus observables, and no measurements",
+     "video": "OuYz02clnx4",
+     "start": 978,
+     "end": 1162,
+     "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=978"
+    },
+    {
+     "name": "Estimator results: expectation values and standard errors from the data bin",
+     "video": "OuYz02clnx4",
+     "start": 1162,
+     "end": 1298,
+     "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=1162"
+    },
+    {
+     "name": "Broadcasting: how observable and parameter arrays decide the result shape",
+     "video": "OuYz02clnx4",
+     "start": 1298,
+     "end": 1529,
+     "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=1298"
+    },
+    {
+     "name": "Options on the primitives: resilience level and the twirling controls it turns on",
+     "video": "OuYz02clnx4",
+     "start": 2035,
+     "end": 2172,
+     "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=2035"
+    },
+    {
+     "name": "Mitigation options on the estimator, zero-noise extrapolation, and the three resilience levels",
+     "video": "OuYz02clnx4",
+     "start": 2494,
+     "end": 2634,
+     "url": "https://www.youtube.com/watch?v=OuYz02clnx4&t=2494"
+    },
+    {
+     "name": "Pauli operators and quantum operations: single-qubit gates on the Bloch sphere, and Pauli operators as matrices",
+     "video": "47loAu08F2w",
+     "start": 52,
+     "end": 285,
+     "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=52"
+    },
+    {
+     "name": "Universal gate sets and the Clifford group",
+     "video": "47loAu08F2w",
+     "start": 285,
+     "end": 376,
+     "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=285"
+    },
+    {
+     "name": "Error rates and depth: why shallow circuits are what today's hardware rewards",
+     "video": "47loAu08F2w",
+     "start": 423,
+     "end": 561,
+     "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=423"
+    },
+    {
+     "name": "Building two logically equivalent circuits and pulling results off the simulator",
+     "video": "47loAu08F2w",
+     "start": 609,
+     "end": 933,
+     "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=609"
+    },
+    {
+     "name": "Measuring, plotting counts, and reading shot noise in the histogram",
+     "video": "47loAu08F2w",
+     "start": 933,
+     "end": 1165,
+     "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=933"
+    },
+    {
+     "name": "Transpiling with an optimisation level and a pass manager, and the basis-gate circuit it returns",
+     "video": "47loAu08F2w",
+     "start": 1537,
+     "end": 1815,
+     "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=1537"
+    },
+    {
+     "name": "Depth and two-qubit gate count before and after, and what a transpiler does not fix",
+     "video": "47loAu08F2w",
+     "start": 1815,
+     "end": 2000,
+     "url": "https://www.youtube.com/watch?v=47loAu08F2w&t=1815"
     }
    ]
   },
