@@ -11862,7 +11862,7 @@ var D = {
     }
    ],
    "note": "Four English lectures, each 80 to 113 minutes, so all four sit inside the 1-3 hour band. No Hindi lecture in that band covers the Bell inequalities or the teleportation circuit, so the whole set is English audio with English boards and the card says so plainly. Two gaps are declared on the page.",
-   "board": "Hindi audio, board unverified",
+   "board": "English audio, English board",
    "challenge": "Bell state with a correlation table in three bases, plus an attempted cloning circuit that fails",
    "topics": [
     {
@@ -12061,73 +12061,364 @@ var D = {
    },
    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
    "links": {
-    "wb": "1QZthpTgRRFKQoJOfHws298EPZHWQ0_Rc",
-    "p1": "1L5FxacTNTO9CH48f_a_fl3B58fE9O8HD",
-    "p2": "19BxqVMEx8iAARIeJfQDCXGXGAQlFfbdK"
+    "wb": "1xpoV-t5Uy8_Ij9XBucOIwtnE-_3bz_KE",
+    "p1": "13qS-qsDAXsQhgqj8AcDK2-2zwESHOHSr",
+    "p2": "1FDUCSwfZkSviRsklqSavaPYeVRq6ljsx"
    },
    "lectures": [
     {
-     "title": "Maths of Quantum Computing in Hindi",
-     "channel": "Rajan Chopra",
-     "url": "https://www.youtube.com/watch?v=KbAgOyZ0UsA",
-     "len": 6953,
+     "title": "Intro to Quantum Computation: Lecture 7: The Deutsch-Josza and Bernstein-Vazirani algorithms",
+     "channel": "Sevag Gharibian",
+     "url": "https://www.youtube.com/watch?v=eg1z-grxApI",
+     "len": 9176,
      "ranges": [
       {
-       "topic": "circuit model and depth",
-       "start": "1:42:29",
-       "end": "1:55:53",
-       "url": "https://www.youtube.com/watch?v=KbAgOyZ0UsA&t=6149"
+       "topic": "The oracle model and query complexity: why a black box, and what Deutsch's problem separates",
+       "start": "0:00",
+       "end": "16:16",
+       "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=0"
+      },
+      {
+       "topic": "Query complexity as the cost measure, and the constant-versus-balanced promise",
+       "start": "16:16",
+       "end": "28:47",
+       "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=976"
+      },
+      {
+       "topic": "Deutsch's algorithm: the circuit, phase kickback and the X-minus eigenvector",
+       "start": "28:47",
+       "end": "1:05:00",
+       "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=1727"
+      },
+      {
+       "topic": "Deutsch-Jozsa and Bernstein-Vazirani: the n-bit circuit and its analysis",
+       "start": "1:05:00",
+       "end": "1:45:30",
+       "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=3900"
+      },
+      {
+       "topic": "The best classical randomised algorithm for Deutsch-Jozsa, and its error probability",
+       "start": "1:45:30",
+       "end": "2:10:00",
+       "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=6330"
+      },
+      {
+       "topic": "Bernstein-Vazirani: one query reveals the hidden string a",
+       "start": "2:10:00",
+       "end": "2:32:56",
+       "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=7800"
       }
      ],
-     "note": ""
+     "note": "English audio, English board"
     },
     {
-     "title": "Quantum Teleportation Explained (in Hindi)",
-     "channel": "Quantum Realm",
-     "url": "https://www.youtube.com/watch?v=XTL2mTRYgso",
-     "len": 869,
+     "title": "Intro to Quantum Computation: Lecture 8 - Simon's algorithm and applications to cryptography",
+     "channel": "Sevag Gharibian",
+     "url": "https://www.youtube.com/watch?v=TQ5U5IO-Z7g",
+     "len": 7534,
      "ranges": [
       {
-       "topic": "teleportation",
+       "topic": "Simon's algorithm: the promise that f(x) = f(y) only for y = x or y = x XOR s",
        "start": "0:00",
-       "end": "14:29",
-       "url": "https://www.youtube.com/watch?v=XTL2mTRYgso&t=0"
+       "end": "15:00",
+       "url": "https://www.youtube.com/watch?v=TQ5U5IO-Z7g&t=0"
+      },
+      {
+       "topic": "What the promise does to the domain, and the classical birthday bound",
+       "start": "15:00",
+       "end": "27:30",
+       "url": "https://www.youtube.com/watch?v=TQ5U5IO-Z7g&t=900"
+      },
+      {
+       "topic": "The Simon circuit, and how it differs from Deutsch-Jozsa",
+       "start": "27:30",
+       "end": "41:40",
+       "url": "https://www.youtube.com/watch?v=TQ5U5IO-Z7g&t=1650"
+      },
+      {
+       "topic": "The analysis: commuting measurements, the coset superposition, and solving the system over F2",
+       "start": "41:40",
+       "end": "1:11:40",
+       "url": "https://www.youtube.com/watch?v=TQ5U5IO-Z7g&t=2500"
+      },
+      {
+       "topic": "Why Simon breaks symmetric cryptography: Feistel networks against a random permutation",
+       "start": "1:11:40",
+       "end": "2:05:34",
+       "url": "https://www.youtube.com/watch?v=TQ5U5IO-Z7g&t=4300"
       }
      ],
-     "note": ""
+     "note": "English audio, English board"
+    },
+    {
+     "title": "Intro to Quantum Computation: Lecture 9 - The Quantum Fourier Transform",
+     "channel": "Sevag Gharibian",
+     "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY",
+     "len": 9181,
+     "ranges": [
+      {
+       "topic": "The quantum Fourier transform: why it matters, and the classical DFT against the FFT",
+       "start": "0:00",
+       "end": "10:00",
+       "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=0"
+      },
+      {
+       "topic": "Roots of unity, phases on the circle, and the definition of the DFT",
+       "start": "10:00",
+       "end": "33:20",
+       "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=600"
+      },
+      {
+       "topic": "DFT properties, the inverse, and the polynomial view",
+       "start": "33:20",
+       "end": "48:20",
+       "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=2000"
+      },
+      {
+       "topic": "The QFT in product form and its action on a basis state",
+       "start": "48:20",
+       "end": "1:18:20",
+       "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=2900"
+      },
+      {
+       "topic": "The QFT circuit: Hadamards and controlled phase rotations, and the gate count",
+       "start": "1:18:20",
+       "end": "1:52:00",
+       "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=4700"
+      },
+      {
+       "topic": "Phase estimation, order finding and Shor's algorithm: phase estimation as the use of the inverse QFT",
+       "start": "2:00:00",
+       "end": "2:33:01",
+       "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=7200"
+      }
+     ],
+     "note": "English audio, English board"
+    },
+    {
+     "title": "Intro to Quantum Computation: Lecture 10 - Shor's factoring algorithm",
+     "channel": "Sevag Gharibian",
+     "url": "https://www.youtube.com/watch?v=o259uzza8tI",
+     "len": 10820,
+     "ranges": [
+      {
+       "topic": "1994 and why factoring matters: what Shor's algorithm forced classical computer science to re-examine",
+       "start": "0:00",
+       "end": "11:40",
+       "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=0"
+      },
+      {
+       "topic": "Primality testing is in P, and factoring is the problem we cannot do",
+       "start": "11:40",
+       "end": "30:00",
+       "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=700"
+      },
+      {
+       "topic": "The multiplicative group, the order of an element, and generators",
+       "start": "30:00",
+       "end": "1:10:00",
+       "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=1800"
+      },
+      {
+       "topic": "Square roots of 1 mod N, and reducing factoring to order finding",
+       "start": "1:10:00",
+       "end": "1:30:00",
+       "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=4200"
+      },
+      {
+       "topic": "The eigenvector of U_x, and phase estimation to 2n+1 bits",
+       "start": "1:30:00",
+       "end": "2:10:00",
+       "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=5400"
+      },
+      {
+       "topic": "Continued fractions, the convergents c_k, and factoring N = pq end to end",
+       "start": "2:10:00",
+       "end": "3:00:20",
+       "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=7800"
+      }
+     ],
+     "note": "English audio, English board"
     }
    ],
    "gaps": [
     {
-     "topic": "projective measurement",
-     "reason": "covered in rung Q1 and carried here by workbook Set B"
+     "topic": "Quantum query lower bounds (polynomial and adversary methods)",
+     "reason": "Lecture 7 proves the classical lower bound for Deutsch-Jozsa and shows the speed-up, but no lecture in the set proves a quantum query lower bound."
     },
     {
-     "topic": "superdense coding",
-     "reason": "Hindi-labelled candidates carried auto-translated caption tracks, not Hindi audio; workbook Set C carries it"
+     "topic": "Discrete logarithm and the general hidden subgroup problem",
+     "reason": "Simon is worked as a hidden-subgroup problem and then applied to Feistel networks; the discrete log and the general abelian hidden subgroup problem are not worked out."
     },
     {
-     "topic": "CHSH",
-     "reason": "Hindi candidates were popular-science clips with no protocol detail; workbook Set D carries it"
+     "topic": "Running these algorithms on a simulator or real hardware",
+     "reason": "All four lectures are theory; none builds Deutsch-Jozsa, Simon or Shor as a circuit in Qiskit, so the workbook's circuit questions are paper exercises only."
     }
    ],
-   "note": "",
-   "board": "Hindi audio, board unverified",
-   "challenge": "Teleport on simulator and hardware, then measure a CHSH violation",
+   "note": "Four English lectures of 125, 153, 153 and 180 minutes, so each one sits inside the 1-3 hour band on its own (the Shor lecture runs 20 seconds past three hours). No Hindi lecture in that band covers these algorithms: the Hindi search returns only explainer clips under 40 minutes, so the set is English audio with English boards and the card says so. Boards checked from real frames of each video; three gaps declared on the page.",
+   "board": "English audio, English board",
+   "challenge": "Deutsch-Jozsa and Simon worked by hand on 3 and 4 bits, then 15 factored by hand through order finding and continued fractions",
    "topics": [
     {
-     "name": "circuit model and depth",
-     "video": "KbAgOyZ0UsA",
-     "start": 6149,
-     "end": 6953,
-     "url": "https://www.youtube.com/watch?v=KbAgOyZ0UsA&t=6149"
+     "name": "The oracle model and query complexity: why a black box, and what Deutsch's problem separates",
+     "video": "eg1z-grxApI",
+     "start": 0,
+     "end": 976,
+     "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=0"
     },
     {
-     "name": "teleportation",
-     "video": "XTL2mTRYgso",
+     "name": "Query complexity as the cost measure, and the constant-versus-balanced promise",
+     "video": "eg1z-grxApI",
+     "start": 976,
+     "end": 1727,
+     "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=976"
+    },
+    {
+     "name": "Deutsch's algorithm: the circuit, phase kickback and the X-minus eigenvector",
+     "video": "eg1z-grxApI",
+     "start": 1727,
+     "end": 3900,
+     "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=1727"
+    },
+    {
+     "name": "Deutsch-Jozsa and Bernstein-Vazirani: the n-bit circuit and its analysis",
+     "video": "eg1z-grxApI",
+     "start": 3900,
+     "end": 6330,
+     "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=3900"
+    },
+    {
+     "name": "The best classical randomised algorithm for Deutsch-Jozsa, and its error probability",
+     "video": "eg1z-grxApI",
+     "start": 6330,
+     "end": 7800,
+     "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=6330"
+    },
+    {
+     "name": "Bernstein-Vazirani: one query reveals the hidden string a",
+     "video": "eg1z-grxApI",
+     "start": 7800,
+     "end": 9176,
+     "url": "https://www.youtube.com/watch?v=eg1z-grxApI&t=7800"
+    },
+    {
+     "name": "Simon's algorithm: the promise that f(x) = f(y) only for y = x or y = x XOR s",
+     "video": "TQ5U5IO-Z7g",
      "start": 0,
-     "end": 869,
-     "url": "https://www.youtube.com/watch?v=XTL2mTRYgso&t=0"
+     "end": 900,
+     "url": "https://www.youtube.com/watch?v=TQ5U5IO-Z7g&t=0"
+    },
+    {
+     "name": "What the promise does to the domain, and the classical birthday bound",
+     "video": "TQ5U5IO-Z7g",
+     "start": 900,
+     "end": 1650,
+     "url": "https://www.youtube.com/watch?v=TQ5U5IO-Z7g&t=900"
+    },
+    {
+     "name": "The Simon circuit, and how it differs from Deutsch-Jozsa",
+     "video": "TQ5U5IO-Z7g",
+     "start": 1650,
+     "end": 2500,
+     "url": "https://www.youtube.com/watch?v=TQ5U5IO-Z7g&t=1650"
+    },
+    {
+     "name": "The analysis: commuting measurements, the coset superposition, and solving the system over F2",
+     "video": "TQ5U5IO-Z7g",
+     "start": 2500,
+     "end": 4300,
+     "url": "https://www.youtube.com/watch?v=TQ5U5IO-Z7g&t=2500"
+    },
+    {
+     "name": "Why Simon breaks symmetric cryptography: Feistel networks against a random permutation",
+     "video": "TQ5U5IO-Z7g",
+     "start": 4300,
+     "end": 7534,
+     "url": "https://www.youtube.com/watch?v=TQ5U5IO-Z7g&t=4300"
+    },
+    {
+     "name": "The quantum Fourier transform: why it matters, and the classical DFT against the FFT",
+     "video": "wFg7KH9hgzY",
+     "start": 0,
+     "end": 600,
+     "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=0"
+    },
+    {
+     "name": "Roots of unity, phases on the circle, and the definition of the DFT",
+     "video": "wFg7KH9hgzY",
+     "start": 600,
+     "end": 2000,
+     "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=600"
+    },
+    {
+     "name": "DFT properties, the inverse, and the polynomial view",
+     "video": "wFg7KH9hgzY",
+     "start": 2000,
+     "end": 2900,
+     "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=2000"
+    },
+    {
+     "name": "The QFT in product form and its action on a basis state",
+     "video": "wFg7KH9hgzY",
+     "start": 2900,
+     "end": 4700,
+     "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=2900"
+    },
+    {
+     "name": "The QFT circuit: Hadamards and controlled phase rotations, and the gate count",
+     "video": "wFg7KH9hgzY",
+     "start": 4700,
+     "end": 6720,
+     "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=4700"
+    },
+    {
+     "name": "Phase estimation, order finding and Shor's algorithm: phase estimation as the use of the inverse QFT",
+     "video": "wFg7KH9hgzY",
+     "start": 7200,
+     "end": 9181,
+     "url": "https://www.youtube.com/watch?v=wFg7KH9hgzY&t=7200"
+    },
+    {
+     "name": "1994 and why factoring matters: what Shor's algorithm forced classical computer science to re-examine",
+     "video": "o259uzza8tI",
+     "start": 0,
+     "end": 700,
+     "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=0"
+    },
+    {
+     "name": "Primality testing is in P, and factoring is the problem we cannot do",
+     "video": "o259uzza8tI",
+     "start": 700,
+     "end": 1800,
+     "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=700"
+    },
+    {
+     "name": "The multiplicative group, the order of an element, and generators",
+     "video": "o259uzza8tI",
+     "start": 1800,
+     "end": 4200,
+     "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=1800"
+    },
+    {
+     "name": "Square roots of 1 mod N, and reducing factoring to order finding",
+     "video": "o259uzza8tI",
+     "start": 4200,
+     "end": 5400,
+     "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=4200"
+    },
+    {
+     "name": "The eigenvector of U_x, and phase estimation to 2n+1 bits",
+     "video": "o259uzza8tI",
+     "start": 5400,
+     "end": 7800,
+     "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=5400"
+    },
+    {
+     "name": "Continued fractions, the convergents c_k, and factoring N = pq end to end",
+     "video": "o259uzza8tI",
+     "start": 7800,
+     "end": 10820,
+     "url": "https://www.youtube.com/watch?v=o259uzza8tI&t=7800"
     }
    ]
   },
