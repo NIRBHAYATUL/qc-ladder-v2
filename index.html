@@ -14285,43 +14285,412 @@ var D = {
    },
    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
    "links": {
-    "wb": "1YFo5qFcfllFnss8Lrj-8MJdPwpAgjHgC",
-    "p1": "1ebcUlGkgsX25uHk6nBEG3kP94AOZztGw",
-    "p2": "1ucAL-4kJ1_YP1fPjXeah_6OhFWUcWX6y"
+    "wb": "169Y0e-JT2yzlzJVeELTTr4RQpo_5AYdU",
+    "p1": "1LZkX1zty1-SK90168W_VwI0imrrInyno",
+    "p2": "1w_tXY7br5ixNMH5oGTLP04Dv4vgpt560"
    },
    "lectures": [
     {
-     "title": "Quantum Error Correction 7: Introduction to surface code and toric code",
-     "channel": "Action Physics",
-     "url": "https://www.youtube.com/watch?v=l-LVgxPFwEE",
-     "len": 1325,
+     "title": "NISQ Computing",
+     "channel": "M. Sohaib Alam (QWorld)",
+     "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM",
+     "len": 3006,
      "ranges": [
       {
-       "topic": "codes, stabilizers, CSS and surface codes",
-       "start": "0:00",
-       "end": "22:05",
-       "url": "https://www.youtube.com/watch?v=l-LVgxPFwEE&t=0"
+       "topic": "What NISQ means: noisy qubits, limited connectivity, shallow circuits, and where variational algorithms fit",
+       "start": "0:01",
+       "end": "2:06",
+       "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=1"
+      },
+      {
+       "topic": "MaxCut as a QUBO: cutting a graph, and mapping its nodes onto qubits",
+       "start": "2:06",
+       "end": "6:17",
+       "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=126"
+      },
+      {
+       "topic": "The hybrid variational loop: a parameterized circuit, samples from the QPU, and a classical optimizer",
+       "start": "16:01",
+       "end": "19:29",
+       "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=961"
+      },
+      {
+       "topic": "Sampling the cost: expectation value, variance, and the central limit theorem behind the error bar",
+       "start": "30:35",
+       "end": "35:24",
+       "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=1835"
+      },
+      {
+       "topic": "Shot budgeting: turning a target error bar into the number of shots you need",
+       "start": "35:24",
+       "end": "39:12",
+       "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=2124"
+      },
+      {
+       "topic": "Readout error, the calibration matrix, and inverting it to correct measured probabilities",
+       "start": "39:12",
+       "end": "43:53",
+       "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=2352"
       }
      ],
-     "note": "English audio, stated plainly: no Hindi lecture on error correction passed the audio check."
+     "note": "English audio, English board (supporting lecture, 50 min, below the 1-3h band)"
+    },
+    {
+     "title": "Solving Optimization Problems with Quantum Algorithms",
+     "channel": "Daniel Egger (Qiskit Summer School 2024)",
+     "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k",
+     "len": 4014,
+     "ranges": [
+      {
+       "topic": "From quadratic program to QUBO: decision variables, penalty terms for constraints, and the binary reformulation",
+       "start": "7:32",
+       "end": "11:44",
+       "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=452"
+      },
+      {
+       "topic": "The MaxCut cost function written over the edges with plus-minus one variables",
+       "start": "12:15",
+       "end": "17:42",
+       "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=735"
+      },
+      {
+       "topic": "The adiabatic theorem, the annealing schedule, and the gap condition that decides whether it works",
+       "start": "18:07",
+       "end": "25:34",
+       "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=1087"
+      },
+      {
+       "topic": "QAOA as Trotterized annealing: cost and mixer Hamiltonians, p layers, and the classical outer loop",
+       "start": "26:27",
+       "end": "33:07",
+       "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=1587"
+      },
+      {
+       "topic": "Scaling the layer count p, and where QAOA stops paying off",
+       "start": "33:59",
+       "end": "37:27",
+       "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=2039"
+      },
+      {
+       "topic": "Warm-starting QAOA from a classical relaxation of the same problem",
+       "start": "44:01",
+       "end": "50:09",
+       "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=2641"
+      }
+     ],
+     "note": "English audio, English board"
+    },
+    {
+     "title": "Circuits for Optimization Problems",
+     "channel": "Stefan Woerner (Qiskit Circuit Sessions)",
+     "url": "https://www.youtube.com/watch?v=LnNaOEqyB7o",
+     "len": 3601,
+     "ranges": [
+      {
+       "topic": "From QUBO to an Ising Hamiltonian: sigma Z substitution, the constant offset, and the 2^n matrix",
+       "start": "13:51",
+       "end": "18:18",
+       "url": "https://www.youtube.com/watch?v=LnNaOEqyB7o&t=831"
+      },
+      {
+       "topic": "The variational principle: the ground-state expectation value is what the circuit minimizes",
+       "start": "19:05",
+       "end": "25:41",
+       "url": "https://www.youtube.com/watch?v=LnNaOEqyB7o&t=1145"
+      },
+      {
+       "topic": "Trotterized annealing as a circuit: Hadamard, RZ and RX layers, delta t and total time",
+       "start": "25:41",
+       "end": "30:50",
+       "url": "https://www.youtube.com/watch?v=LnNaOEqyB7o&t=1541"
+      },
+      {
+       "topic": "The QAOA circuit, and reading the answer out of the highest-probability bit string",
+       "start": "30:50",
+       "end": "34:45",
+       "url": "https://www.youtube.com/watch?v=LnNaOEqyB7o&t=1850"
+      }
+     ],
+     "note": "English audio, English board"
+    },
+    {
+     "title": "Variational Quantum Eigensolver",
+     "channel": "Omar Shehab (Qiskit Global Summer School 2023)",
+     "url": "https://www.youtube.com/watch?v=AhEnvYgoA34",
+     "len": 2879,
+     "ranges": [
+      {
+       "topic": "VQE: local versus global minima of the energy, and the split between the quantum and classical parts",
+       "start": "6:17",
+       "end": "10:12",
+       "url": "https://www.youtube.com/watch?v=AhEnvYgoA34&t=377"
+      },
+      {
+       "topic": "The expectation value as the cost function, and what the trial state is",
+       "start": "10:12",
+       "end": "13:18",
+       "url": "https://www.youtube.com/watch?v=AhEnvYgoA34&t=612"
+      },
+      {
+       "topic": "Ansatz design: layers of single-qubit rotations, entangling layers, and how symmetry constrains the ansatz",
+       "start": "13:55",
+       "end": "19:13",
+       "url": "https://www.youtube.com/watch?v=AhEnvYgoA34&t=835"
+      },
+      {
+       "topic": "Pauli terms of the Hamiltonian, and grouping them so fewer measurement bases are needed",
+       "start": "21:14",
+       "end": "23:50",
+       "url": "https://www.youtube.com/watch?v=AhEnvYgoA34&t=1274"
+      },
+      {
+       "topic": "Error mitigation on hardware: M3 and zero-noise extrapolation named and when each is used",
+       "start": "31:54",
+       "end": "32:56",
+       "url": "https://www.youtube.com/watch?v=AhEnvYgoA34&t=1914"
+      }
+     ],
+     "note": "English audio, English board (supporting lecture, 48 min, below the 1-3h band)"
+    },
+    {
+     "title": "Lecture 8.2: Barren Plateaus, Trainability Issues, and How to Avoid Them",
+     "channel": "Francesco Tacchino (Qiskit Global Summer School 2021)",
+     "url": "https://www.youtube.com/watch?v=0ENQXz9tDww",
+     "len": 2855,
+     "ranges": [
+      {
+       "topic": "A parameterized quantum circuit: adjustable gates, the observable, and the optimization task it is built for",
+       "start": "2:14",
+       "end": "7:04",
+       "url": "https://www.youtube.com/watch?v=0ENQXz9tDww&t=134"
+      },
+      {
+       "topic": "The gradient of the cost and its variance: why gradient-based training stalls",
+       "start": "9:39",
+       "end": "14:04",
+       "url": "https://www.youtube.com/watch?v=0ENQXz9tDww&t=579"
+      },
+      {
+       "topic": "The barren plateau: gradient variance falling exponentially in the number of qubits, and the design argument behind it",
+       "start": "14:04",
+       "end": "19:22",
+       "url": "https://www.youtube.com/watch?v=0ENQXz9tDww&t=844"
+      },
+      {
+       "topic": "Global versus local cost functions, and how that choice changes the gradient behaviour",
+       "start": "19:55",
+       "end": "23:43",
+       "url": "https://www.youtube.com/watch?v=0ENQXz9tDww&t=1195"
+      },
+      {
+       "topic": "Measurement noise, ansatz depth, and strategies that keep the landscape trainable",
+       "start": "36:25",
+       "end": "41:29",
+       "url": "https://www.youtube.com/watch?v=0ENQXz9tDww&t=2185"
+      }
+     ],
+     "note": "English audio, English board (supporting lecture, 48 min, below the 1-3h band)"
     }
    ],
    "gaps": [
     {
-     "topic": "fault tolerance and thresholds",
-     "reason": "no verified lecture covers thresholds; workbook Set D carries it"
+     "topic": "Error mitigation beyond readout correction and M3",
+     "reason": "No lecture in the set derives zero-noise extrapolation or probabilistic error amplification step by step; the Qiskit lecture names M3 and the options but does not build them."
+    },
+    {
+     "topic": "Hardware-specific ansatz libraries and their benchmarks",
+     "reason": "Ansatz choices are taught conceptually (rotation layers, entanglement, symmetry); no lecture compares problem-specific ansatz libraries on real devices."
+    },
+    {
+     "topic": "Barren-plateau proofs beyond the design argument",
+     "reason": "The mechanism and the exponential-variance result are taught; the full Lie-algebra and t-design proofs are not worked in this set."
     }
    ],
-   "note": "",
-   "board": "Hindi audio, board unverified",
-   "challenge": "Three-qubit bit-flip code with syndrome correction, then a repetition-code run on hardware",
+   "note": "Five English-audio lectures with English slides, 50, 67, 60, 48 and 48 minutes. No Hindi lecture and no single lecture in the 1-3 hour band covers NISQ variational algorithms; the two longest (Egger 1h07, Woerner 1h00) sit inside the band and the other three are marked as supporting lectures on the card. Boards checked from real frames of all five. Three gaps are declared on the page.",
+   "board": "English audio, English board",
+   "challenge": "Run one VQE and one QAOA on a 4-qubit problem, report the energy error and the shot count you needed to state it",
    "topics": [
     {
-     "name": "codes, stabilizers, CSS and surface codes",
-     "video": "l-LVgxPFwEE",
-     "start": 0,
-     "end": 1325,
-     "url": "https://www.youtube.com/watch?v=l-LVgxPFwEE&t=0"
+     "name": "What NISQ means: noisy qubits, limited connectivity, shallow circuits, and where variational algorithms fit",
+     "video": "tzlx0ekb4qM",
+     "start": 1,
+     "end": 126,
+     "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=1"
+    },
+    {
+     "name": "MaxCut as a QUBO: cutting a graph, and mapping its nodes onto qubits",
+     "video": "tzlx0ekb4qM",
+     "start": 126,
+     "end": 377,
+     "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=126"
+    },
+    {
+     "name": "The hybrid variational loop: a parameterized circuit, samples from the QPU, and a classical optimizer",
+     "video": "tzlx0ekb4qM",
+     "start": 961,
+     "end": 1169,
+     "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=961"
+    },
+    {
+     "name": "Sampling the cost: expectation value, variance, and the central limit theorem behind the error bar",
+     "video": "tzlx0ekb4qM",
+     "start": 1835,
+     "end": 2124,
+     "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=1835"
+    },
+    {
+     "name": "Shot budgeting: turning a target error bar into the number of shots you need",
+     "video": "tzlx0ekb4qM",
+     "start": 2124,
+     "end": 2352,
+     "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=2124"
+    },
+    {
+     "name": "Readout error, the calibration matrix, and inverting it to correct measured probabilities",
+     "video": "tzlx0ekb4qM",
+     "start": 2352,
+     "end": 2633,
+     "url": "https://www.youtube.com/watch?v=tzlx0ekb4qM&t=2352"
+    },
+    {
+     "name": "From quadratic program to QUBO: decision variables, penalty terms for constraints, and the binary reformulation",
+     "video": "RyRKmZ6A25k",
+     "start": 452,
+     "end": 704,
+     "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=452"
+    },
+    {
+     "name": "The MaxCut cost function written over the edges with plus-minus one variables",
+     "video": "RyRKmZ6A25k",
+     "start": 735,
+     "end": 1062,
+     "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=735"
+    },
+    {
+     "name": "The adiabatic theorem, the annealing schedule, and the gap condition that decides whether it works",
+     "video": "RyRKmZ6A25k",
+     "start": 1087,
+     "end": 1534,
+     "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=1087"
+    },
+    {
+     "name": "QAOA as Trotterized annealing: cost and mixer Hamiltonians, p layers, and the classical outer loop",
+     "video": "RyRKmZ6A25k",
+     "start": 1587,
+     "end": 1987,
+     "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=1587"
+    },
+    {
+     "name": "Scaling the layer count p, and where QAOA stops paying off",
+     "video": "RyRKmZ6A25k",
+     "start": 2039,
+     "end": 2247,
+     "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=2039"
+    },
+    {
+     "name": "Warm-starting QAOA from a classical relaxation of the same problem",
+     "video": "RyRKmZ6A25k",
+     "start": 2641,
+     "end": 3009,
+     "url": "https://www.youtube.com/watch?v=RyRKmZ6A25k&t=2641"
+    },
+    {
+     "name": "From QUBO to an Ising Hamiltonian: sigma Z substitution, the constant offset, and the 2^n matrix",
+     "video": "LnNaOEqyB7o",
+     "start": 831,
+     "end": 1098,
+     "url": "https://www.youtube.com/watch?v=LnNaOEqyB7o&t=831"
+    },
+    {
+     "name": "The variational principle: the ground-state expectation value is what the circuit minimizes",
+     "video": "LnNaOEqyB7o",
+     "start": 1145,
+     "end": 1541,
+     "url": "https://www.youtube.com/watch?v=LnNaOEqyB7o&t=1145"
+    },
+    {
+     "name": "Trotterized annealing as a circuit: Hadamard, RZ and RX layers, delta t and total time",
+     "video": "LnNaOEqyB7o",
+     "start": 1541,
+     "end": 1850,
+     "url": "https://www.youtube.com/watch?v=LnNaOEqyB7o&t=1541"
+    },
+    {
+     "name": "The QAOA circuit, and reading the answer out of the highest-probability bit string",
+     "video": "LnNaOEqyB7o",
+     "start": 1850,
+     "end": 2085,
+     "url": "https://www.youtube.com/watch?v=LnNaOEqyB7o&t=1850"
+    },
+    {
+     "name": "VQE: local versus global minima of the energy, and the split between the quantum and classical parts",
+     "video": "AhEnvYgoA34",
+     "start": 377,
+     "end": 612,
+     "url": "https://www.youtube.com/watch?v=AhEnvYgoA34&t=377"
+    },
+    {
+     "name": "The expectation value as the cost function, and what the trial state is",
+     "video": "AhEnvYgoA34",
+     "start": 612,
+     "end": 798,
+     "url": "https://www.youtube.com/watch?v=AhEnvYgoA34&t=612"
+    },
+    {
+     "name": "Ansatz design: layers of single-qubit rotations, entangling layers, and how symmetry constrains the ansatz",
+     "video": "AhEnvYgoA34",
+     "start": 835,
+     "end": 1153,
+     "url": "https://www.youtube.com/watch?v=AhEnvYgoA34&t=835"
+    },
+    {
+     "name": "Pauli terms of the Hamiltonian, and grouping them so fewer measurement bases are needed",
+     "video": "AhEnvYgoA34",
+     "start": 1274,
+     "end": 1430,
+     "url": "https://www.youtube.com/watch?v=AhEnvYgoA34&t=1274"
+    },
+    {
+     "name": "Error mitigation on hardware: M3 and zero-noise extrapolation named and when each is used",
+     "video": "AhEnvYgoA34",
+     "start": 1914,
+     "end": 1976,
+     "url": "https://www.youtube.com/watch?v=AhEnvYgoA34&t=1914"
+    },
+    {
+     "name": "A parameterized quantum circuit: adjustable gates, the observable, and the optimization task it is built for",
+     "video": "0ENQXz9tDww",
+     "start": 134,
+     "end": 424,
+     "url": "https://www.youtube.com/watch?v=0ENQXz9tDww&t=134"
+    },
+    {
+     "name": "The gradient of the cost and its variance: why gradient-based training stalls",
+     "video": "0ENQXz9tDww",
+     "start": 579,
+     "end": 844,
+     "url": "https://www.youtube.com/watch?v=0ENQXz9tDww&t=579"
+    },
+    {
+     "name": "The barren plateau: gradient variance falling exponentially in the number of qubits, and the design argument behind it",
+     "video": "0ENQXz9tDww",
+     "start": 844,
+     "end": 1162,
+     "url": "https://www.youtube.com/watch?v=0ENQXz9tDww&t=844"
+    },
+    {
+     "name": "Global versus local cost functions, and how that choice changes the gradient behaviour",
+     "video": "0ENQXz9tDww",
+     "start": 1195,
+     "end": 1423,
+     "url": "https://www.youtube.com/watch?v=0ENQXz9tDww&t=1195"
+    },
+    {
+     "name": "Measurement noise, ansatz depth, and strategies that keep the landscape trainable",
+     "video": "0ENQXz9tDww",
+     "start": 2185,
+     "end": 2489,
+     "url": "https://www.youtube.com/watch?v=0ENQXz9tDww&t=2185"
     }
    ]
   },
