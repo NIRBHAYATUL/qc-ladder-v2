@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1020"><title>QC Quest - 45 chapter build</title>
+<meta name="theme-color" content="#0b1020"><title>QC Quest - chapter build</title>
 <style>
 :root{--bg:#0b1020;--card:#151c33;--ink:#eef1f8;--muted:#93a0bd;--line:#26304d;--ok:#3ddc97;--warn:#ffb84d;--bad:#ff6b6b;--acc:#6c8cff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -47,7 +47,7 @@ ul{margin:6px 0 0;padding-left:18px}li{margin:4px 0}
 footer{max-width:680px;margin:24px auto 0;padding:0 16px;color:var(--muted);font-size:12px}
 </style></head><body>
 <header>
-  <div class="hrow"><span class="brand">QC QUEST <small>45 chapters</small></span><span class="rank" id="rank">Rookie</span></div>
+  <div class="hrow"><span class="brand">QC QUEST <small id="chcount">chapters</small></span><span class="rank" id="rank">Rookie</span></div>
   <div class="xpbar"><i id="fill"></i></div>
   <div class="meta"><span id="xp">0 XP</span><span id="lvl">Level 1</span></div>
 </header>
@@ -13959,6 +13959,7 @@ var D = {
   ]
  ]
 };
+try{document.getElementById("chcount").textContent=D.chapters.length+" chapters";}catch(e){}
 var KEY='qc-quest-v2';
 var S = JSON.parse(localStorage.getItem(KEY) || '{}');
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
