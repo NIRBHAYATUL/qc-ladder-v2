@@ -13843,65 +13843,395 @@ var D = {
    },
    "pass": "Paper 1 and Paper 2 are each passed at 10 of 12 (80%). Workbook: all 4 sets attempted, answers checked, every wrong answer written into the error log with the reason.",
    "links": {
-    "wb": "1czpEGM5o6w5dlTbNJodxHpu62l6jQdBk",
-    "p1": "1e_zon3wGVOBO6yiHCVs83NHc-oZJmH2m",
-    "p2": "1aEsLZ04dqMpsQHM_rwGn3IqSzXN8xV06"
+    "wb": "1bk3LD8deVI6bGsN0X5uixdZHjKzIW6v8",
+    "p1": "1aa5-KyZCp7nQqlNnyjDC4Ts7sgfJ3WDe",
+    "p2": "1edBVvMFUncl924G0cQdQl2LF0NyDp8BT"
    },
    "lectures": [
     {
-     "title": "Explaining quantum noise",
-     "channel": "Qiskit",
-     "url": "https://www.youtube.com/watch?v=-oCAu9g2nKk",
-     "len": 1003,
+     "title": "Quantum Error Correction Lecture 1: Intro to classical/quantum codes",
+     "channel": "MattTeachesThings",
+     "url": "https://www.youtube.com/watch?v=koZ6tFUbnU4",
+     "len": 4888,
      "ranges": [
       {
-       "topic": "density matrices, channels, T1 T2 and gate errors",
+       "topic": "Discrete errors and codes: why errors can be treated as discrete, and the classical repetition code",
        "start": "0:00",
-       "end": "16:43",
-       "url": "https://www.youtube.com/watch?v=-oCAu9g2nKk&t=0"
+       "end": "13:20",
+       "url": "https://www.youtube.com/watch?v=koZ6tFUbnU4&t=0"
+      },
+      {
+       "topic": "Scaling the repetition code, majority vote, and the syndrome idea",
+       "start": "13:20",
+       "end": "26:40",
+       "url": "https://www.youtube.com/watch?v=koZ6tFUbnU4&t=800"
+      },
+      {
+       "topic": "The three-qubit code: detecting a bit flip without measuring the encoded state",
+       "start": "26:40",
+       "end": "53:20",
+       "url": "https://www.youtube.com/watch?v=koZ6tFUbnU4&t=1600"
+      },
+      {
+       "topic": "Ancilla measurements and the stabiliser generators that check a code",
+       "start": "53:20",
+       "end": "1:06:40",
+       "url": "https://www.youtube.com/watch?v=koZ6tFUbnU4&t=3200"
+      },
+      {
+       "topic": "Concatenation: encoding three into nine, and the road to the Shor code",
+       "start": "1:06:40",
+       "end": "1:21:28",
+       "url": "https://www.youtube.com/watch?v=koZ6tFUbnU4&t=4000"
       }
      ],
-     "note": "English audio, stated plainly: no Hindi lecture on quantum noise passed the audio check."
+     "note": "English audio, English board"
     },
     {
-     "title": "Quantum Error Mitigation and the Path to Useful Quantum Computing",
-     "channel": "IBM Technology",
-     "url": "https://www.youtube.com/watch?v=JCrvxWZEtSY",
-     "len": 649,
+     "title": "Quantum Error Correction Lecture 2: Intro to Stabilizer Formalism",
+     "channel": "MattTeachesThings",
+     "url": "https://www.youtube.com/watch?v=CIyB69-NQMg",
+     "len": 4688,
      "ranges": [
       {
-       "topic": "mitigation and fidelity",
+       "topic": "Stabilisers and syndromes: the Pauli group and stabiliser generators written as matrices",
        "start": "0:00",
-       "end": "10:49",
-       "url": "https://www.youtube.com/watch?v=JCrvxWZEtSY&t=0"
+       "end": "26:40",
+       "url": "https://www.youtube.com/watch?v=CIyB69-NQMg&t=0"
+      },
+      {
+       "topic": "Stabiliser states: what measuring the generators tells you about a state",
+       "start": "26:40",
+       "end": "53:20",
+       "url": "https://www.youtube.com/watch?v=CIyB69-NQMg&t=1600"
+      },
+      {
+       "topic": "The stabiliser group as an abelian subgroup, and combining generators",
+       "start": "53:20",
+       "end": "1:06:40",
+       "url": "https://www.youtube.com/watch?v=CIyB69-NQMg&t=3200"
+      },
+      {
+       "topic": "Simultaneous checks on bits and phases, and what the formalism buys",
+       "start": "1:06:40",
+       "end": "1:18:08",
+       "url": "https://www.youtube.com/watch?v=CIyB69-NQMg&t=4000"
       }
      ],
-     "note": "English audio, stated plainly."
+     "note": "English audio, English board"
+    },
+    {
+     "title": "Basics of Quantum Error Correction II: Stabilizers and CSS codes",
+     "channel": "John Watrous (Qiskit QGSS)",
+     "url": "https://www.youtube.com/watch?v=BnPc_IEL6qE",
+     "len": 4224,
+     "ranges": [
+      {
+       "topic": "Pauli operations and the three-qubit repetition code in stabiliser language",
+       "start": "0:00",
+       "end": "26:40",
+       "url": "https://www.youtube.com/watch?v=BnPc_IEL6qE&t=0"
+      },
+      {
+       "topic": "Syndromes and the three cases for an error: detectable, correctable and undetectable",
+       "start": "26:40",
+       "end": "53:20",
+       "url": "https://www.youtube.com/watch?v=BnPc_IEL6qE&t=1600"
+      },
+      {
+       "topic": "CSS codes and the Steane code: two classical linear codes combined into a quantum code",
+       "start": "53:20",
+       "end": "1:06:40",
+       "url": "https://www.youtube.com/watch?v=BnPc_IEL6qE&t=3200"
+      },
+      {
+       "topic": "X and Z generators, and what each one protects against",
+       "start": "1:06:40",
+       "end": "1:10:24",
+       "url": "https://www.youtube.com/watch?v=BnPc_IEL6qE&t=4000"
+      }
+     ],
+     "note": "English audio, English board"
+    },
+    {
+     "title": "Quantum error correction: surface code and more",
+     "channel": "Math Geeks",
+     "url": "https://www.youtube.com/watch?v=LkBbIcNKOYc",
+     "len": 6575,
+     "ranges": [
+      {
+       "topic": "Recalling the Shor code, then measuring stabilisers and commuting errors",
+       "start": "0:00",
+       "end": "30:00",
+       "url": "https://www.youtube.com/watch?v=LkBbIcNKOYc&t=0"
+      },
+      {
+       "topic": "Building a surface code patch: data and measure qubits, and the logical operators",
+       "start": "30:00",
+       "end": "1:03:20",
+       "url": "https://www.youtube.com/watch?v=LkBbIcNKOYc&t=1800"
+      },
+      {
+       "topic": "The logical state, and how errors appear as detectable changes",
+       "start": "1:03:20",
+       "end": "1:20:00",
+       "url": "https://www.youtube.com/watch?v=LkBbIcNKOYc&t=3800"
+      },
+      {
+       "topic": "The surface code and thresholds: how many physical qubits a logical qubit costs",
+       "start": "1:20:00",
+       "end": "1:49:35",
+       "url": "https://www.youtube.com/watch?v=LkBbIcNKOYc&t=4800"
+      }
+     ],
+     "note": "English audio, English board"
+    },
+    {
+     "title": "Surface Codes and Quantum Error Correction",
+     "channel": "Andrew Houck (Princeton)",
+     "url": "https://www.youtube.com/watch?v=BgmqtLQz27A",
+     "len": 5215,
+     "ranges": [
+      {
+       "topic": "The repetition code and its code words, then moving to a two-dimensional layout",
+       "start": "0:00",
+       "end": "30:00",
+       "url": "https://www.youtube.com/watch?v=BgmqtLQz27A&t=0"
+      },
+      {
+       "topic": "The surface code patch: data and measure qubits, X and Z stabilisers",
+       "start": "30:00",
+       "end": "46:40",
+       "url": "https://www.youtube.com/watch?v=BgmqtLQz27A&t=1800"
+      },
+      {
+       "topic": "Detectable changes, logical operators, and what the stabilisers cannot see",
+       "start": "46:40",
+       "end": "1:03:20",
+       "url": "https://www.youtube.com/watch?v=BgmqtLQz27A&t=2800"
+      },
+      {
+       "topic": "Fault-tolerant gates: measuring the logical state and what scaling a patch costs",
+       "start": "1:03:20",
+       "end": "1:26:55",
+       "url": "https://www.youtube.com/watch?v=BgmqtLQz27A&t=3800"
+      }
+     ],
+     "note": "English audio, English board"
+    },
+    {
+     "title": "Basics of Quantum Error Correction I: Correcting Errors with the Shor code",
+     "channel": "John Watrous (Qiskit QGSS)",
+     "url": "https://www.youtube.com/watch?v=fFOEOukIcUU",
+     "len": 2442,
+     "ranges": [
+      {
+       "topic": "The nine-qubit Shor code built from the three-qubit code (supplement)",
+       "start": "0:00",
+       "end": "15:00",
+       "url": "https://www.youtube.com/watch?v=fFOEOukIcUU&t=0"
+      },
+      {
+       "topic": "The Shor code circuit, and correcting bit and phase flips together (supplement)",
+       "start": "15:00",
+       "end": "30:00",
+       "url": "https://www.youtube.com/watch?v=fFOEOukIcUU&t=900"
+      },
+      {
+       "topic": "The failure probability nine p (1-p)^8, and what it means for concatenation (supplement)",
+       "start": "30:00",
+       "end": "40:42",
+       "url": "https://www.youtube.com/watch?v=fFOEOukIcUU&t=1800"
+      }
+     ],
+     "note": "English audio, English board (supplement, 41 min, below the 1-3h band)"
     }
    ],
    "gaps": [
     {
-     "topic": "readout mitigation calibration matrix",
-     "reason": "no lecture covers the calibration detail; workbook Set C carries it"
-    }
-   ],
-   "note": "",
-   "board": "Hindi audio, board unverified",
-   "challenge": "Measure device noise, apply mitigation, show before and after, report fidelity",
-   "topics": [
-    {
-     "name": "density matrices, channels, T1 T2 and gate errors",
-     "video": "-oCAu9g2nKk",
-     "start": 0,
-     "end": 1003,
-     "url": "https://www.youtube.com/watch?v=-oCAu9g2nKk&t=0"
+     "topic": "Fault-tolerant gate construction in detail",
+     "reason": "The surface-code lectures name fault tolerance and transversal gates; no lecture in the set builds a full logical gate set with magic-state distillation."
     },
     {
-     "name": "mitigation and fidelity",
-     "video": "JCrvxWZEtSY",
+     "topic": "Decoders and real-time decoding",
+     "reason": "Thresholds are quoted, but the decoding algorithm that achieves them (matching, belief propagation) is not taught."
+    },
+    {
+     "topic": "The nine-qubit Shor code as a full worked example",
+     "reason": "The Shor code is worked only in the 41-minute Watrous supplement, which sits below the 1-3 hour band and is labelled as a supplement on the card."
+    }
+   ],
+   "note": "Five English lectures of 81, 78, 70, 110 and 87 minutes, all inside the 1-3 hour band, plus one 41-minute Watrous lecture on the Shor code kept as a labelled supplement because the syllabus names that code and no in-band lecture works it. No Hindi lecture in band covers error correction. Boards checked from real frames of all six videos. Three gaps are declared on the page.",
+   "board": "English audio, English board",
+   "challenge": "Three qubits, one bit flip: write the stabilisers, the four syndromes, and the correction for each, then say what a phase flip would do",
+   "topics": [
+    {
+     "name": "Discrete errors and codes: why errors can be treated as discrete, and the classical repetition code",
+     "video": "koZ6tFUbnU4",
      "start": 0,
-     "end": 649,
-     "url": "https://www.youtube.com/watch?v=JCrvxWZEtSY&t=0"
+     "end": 800,
+     "url": "https://www.youtube.com/watch?v=koZ6tFUbnU4&t=0"
+    },
+    {
+     "name": "Scaling the repetition code, majority vote, and the syndrome idea",
+     "video": "koZ6tFUbnU4",
+     "start": 800,
+     "end": 1600,
+     "url": "https://www.youtube.com/watch?v=koZ6tFUbnU4&t=800"
+    },
+    {
+     "name": "The three-qubit code: detecting a bit flip without measuring the encoded state",
+     "video": "koZ6tFUbnU4",
+     "start": 1600,
+     "end": 3200,
+     "url": "https://www.youtube.com/watch?v=koZ6tFUbnU4&t=1600"
+    },
+    {
+     "name": "Ancilla measurements and the stabiliser generators that check a code",
+     "video": "koZ6tFUbnU4",
+     "start": 3200,
+     "end": 4000,
+     "url": "https://www.youtube.com/watch?v=koZ6tFUbnU4&t=3200"
+    },
+    {
+     "name": "Concatenation: encoding three into nine, and the road to the Shor code",
+     "video": "koZ6tFUbnU4",
+     "start": 4000,
+     "end": 4888,
+     "url": "https://www.youtube.com/watch?v=koZ6tFUbnU4&t=4000"
+    },
+    {
+     "name": "Stabilisers and syndromes: the Pauli group and stabiliser generators written as matrices",
+     "video": "CIyB69-NQMg",
+     "start": 0,
+     "end": 1600,
+     "url": "https://www.youtube.com/watch?v=CIyB69-NQMg&t=0"
+    },
+    {
+     "name": "Stabiliser states: what measuring the generators tells you about a state",
+     "video": "CIyB69-NQMg",
+     "start": 1600,
+     "end": 3200,
+     "url": "https://www.youtube.com/watch?v=CIyB69-NQMg&t=1600"
+    },
+    {
+     "name": "The stabiliser group as an abelian subgroup, and combining generators",
+     "video": "CIyB69-NQMg",
+     "start": 3200,
+     "end": 4000,
+     "url": "https://www.youtube.com/watch?v=CIyB69-NQMg&t=3200"
+    },
+    {
+     "name": "Simultaneous checks on bits and phases, and what the formalism buys",
+     "video": "CIyB69-NQMg",
+     "start": 4000,
+     "end": 4688,
+     "url": "https://www.youtube.com/watch?v=CIyB69-NQMg&t=4000"
+    },
+    {
+     "name": "Pauli operations and the three-qubit repetition code in stabiliser language",
+     "video": "BnPc_IEL6qE",
+     "start": 0,
+     "end": 1600,
+     "url": "https://www.youtube.com/watch?v=BnPc_IEL6qE&t=0"
+    },
+    {
+     "name": "Syndromes and the three cases for an error: detectable, correctable and undetectable",
+     "video": "BnPc_IEL6qE",
+     "start": 1600,
+     "end": 3200,
+     "url": "https://www.youtube.com/watch?v=BnPc_IEL6qE&t=1600"
+    },
+    {
+     "name": "CSS codes and the Steane code: two classical linear codes combined into a quantum code",
+     "video": "BnPc_IEL6qE",
+     "start": 3200,
+     "end": 4000,
+     "url": "https://www.youtube.com/watch?v=BnPc_IEL6qE&t=3200"
+    },
+    {
+     "name": "X and Z generators, and what each one protects against",
+     "video": "BnPc_IEL6qE",
+     "start": 4000,
+     "end": 4224,
+     "url": "https://www.youtube.com/watch?v=BnPc_IEL6qE&t=4000"
+    },
+    {
+     "name": "Recalling the Shor code, then measuring stabilisers and commuting errors",
+     "video": "LkBbIcNKOYc",
+     "start": 0,
+     "end": 1800,
+     "url": "https://www.youtube.com/watch?v=LkBbIcNKOYc&t=0"
+    },
+    {
+     "name": "Building a surface code patch: data and measure qubits, and the logical operators",
+     "video": "LkBbIcNKOYc",
+     "start": 1800,
+     "end": 3800,
+     "url": "https://www.youtube.com/watch?v=LkBbIcNKOYc&t=1800"
+    },
+    {
+     "name": "The logical state, and how errors appear as detectable changes",
+     "video": "LkBbIcNKOYc",
+     "start": 3800,
+     "end": 4800,
+     "url": "https://www.youtube.com/watch?v=LkBbIcNKOYc&t=3800"
+    },
+    {
+     "name": "The surface code and thresholds: how many physical qubits a logical qubit costs",
+     "video": "LkBbIcNKOYc",
+     "start": 4800,
+     "end": 6575,
+     "url": "https://www.youtube.com/watch?v=LkBbIcNKOYc&t=4800"
+    },
+    {
+     "name": "The repetition code and its code words, then moving to a two-dimensional layout",
+     "video": "BgmqtLQz27A",
+     "start": 0,
+     "end": 1800,
+     "url": "https://www.youtube.com/watch?v=BgmqtLQz27A&t=0"
+    },
+    {
+     "name": "The surface code patch: data and measure qubits, X and Z stabilisers",
+     "video": "BgmqtLQz27A",
+     "start": 1800,
+     "end": 2800,
+     "url": "https://www.youtube.com/watch?v=BgmqtLQz27A&t=1800"
+    },
+    {
+     "name": "Detectable changes, logical operators, and what the stabilisers cannot see",
+     "video": "BgmqtLQz27A",
+     "start": 2800,
+     "end": 3800,
+     "url": "https://www.youtube.com/watch?v=BgmqtLQz27A&t=2800"
+    },
+    {
+     "name": "Fault-tolerant gates: measuring the logical state and what scaling a patch costs",
+     "video": "BgmqtLQz27A",
+     "start": 3800,
+     "end": 5215,
+     "url": "https://www.youtube.com/watch?v=BgmqtLQz27A&t=3800"
+    },
+    {
+     "name": "The nine-qubit Shor code built from the three-qubit code (supplement)",
+     "video": "fFOEOukIcUU",
+     "start": 0,
+     "end": 900,
+     "url": "https://www.youtube.com/watch?v=fFOEOukIcUU&t=0"
+    },
+    {
+     "name": "The Shor code circuit, and correcting bit and phase flips together (supplement)",
+     "video": "fFOEOukIcUU",
+     "start": 900,
+     "end": 1800,
+     "url": "https://www.youtube.com/watch?v=fFOEOukIcUU&t=900"
+    },
+    {
+     "name": "The failure probability nine p (1-p)^8, and what it means for concatenation (supplement)",
+     "video": "fFOEOukIcUU",
+     "start": 1800,
+     "end": 2442,
+     "url": "https://www.youtube.com/watch?v=fFOEOukIcUU&t=1800"
     }
    ]
   },
